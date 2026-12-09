@@ -1,0 +1,54 @@
+/* bar */
+.barWrap{display:grid;gap:8px;min-width:0}
+.barHead{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;font-weight:500}
+.barHead b{font-weight:600;font-variant-numeric:tabular-nums}
+.track{position:relative;display:flex;height:8px;border-radius:99px;background:#f1f1f3;overflow:hidden}
+.sm{height:4px}.md{height:8px}.lg{height:14px}
+.fill{display:block;height:100%;border-radius:99px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.indeterminate{position:absolute;width:35%;background:var(--c) !important;animation:slide 1.3s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes slide{from{left:-35%}to{left:100%}}
+.striped{background:repeating-linear-gradient(45deg,var(--c) 0 10px,color-mix(in srgb,var(--c) 75%,white) 10px 20px)}
+.animated{background-size:28px 28px;animation:stripes .8s linear infinite}
+@keyframes stripes{to{background-position:28px 0}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;padding:0;list-style:none;font-size:.8rem;color:#52525b}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:50%}
+.legend b{font-weight:600;color:#18181b}
+
+/* ring */
+.ring{position:relative;display:inline-grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0}
+.ringValue{transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.spinSvg{animation:spin 1s linear infinite}
+.ringCenter{position:relative;display:grid;justify-items:center;text-align:center;line-height:1.2}
+.ringCenter strong{font-weight:600;font-variant-numeric:tabular-nums}
+.ringCenter small{color:#71717a;font-size:.75rem;max-width:80%}
+
+/* spinner */
+.spinner{display:inline-block;border:2px solid #e4e4e7;border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* steps */
+.steps{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.steps li{flex:1;display:grid;gap:8px;min-width:0}
+.stepBar{height:6px;border-radius:99px;background:#f1f1f3;position:relative;overflow:hidden}
+.steps li[data-state="done"] .stepBar{background:var(--c)}
+.steps li[data-state="current"] .stepBar::after{content:"";position:absolute;inset:0;width:50%;border-radius:99px;background:var(--c)}
+.stepLabel{font-size:.78rem;color:#a1a1aa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.steps li[data-state="done"] .stepLabel{color:#52525b}
+.steps li[data-state="current"] .stepLabel{color:#18181b;font-weight:600}
+
+/* skeleton */
+.sk{display:block;flex:none;background:linear-gradient(90deg,#f1f1f3 0%,#e7e7ea 40%,#f1f1f3 80%);background-size:300% 100%;animation:shimmer 1.4s ease-in-out infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-50% 0}}
+.skStack{display:grid}
+.skRow{display:flex;align-items:center;gap:12px}
+.skTableRow{padding:12px 0;border-top:1px solid #f1f1f3}
+.preset{display:grid;gap:14px}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media(prefers-reduced-motion:reduce){
+  .sk,.animated,.spinSvg,.spinner{animation-duration:3s}
+  .indeterminate{animation-duration:2.6s}
+  .fill,.ringValue{transition:none}
+}

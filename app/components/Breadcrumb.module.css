@@ -1,0 +1,22 @@
+.nav{min-width:0;font-size:.85rem}
+.list{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
+.item{display:inline-flex;align-items:center;gap:2px;min-width:0}
+.link,.text,.current{display:inline-flex;align-items:center;gap:6px;max-width:220px;height:30px;padding:0 8px;border-radius:9px;white-space:nowrap}
+.link span,.text span,.current span{overflow:hidden;text-overflow:ellipsis}
+.link{border:0;background:none;font:inherit;cursor:pointer;color:#71717a;text-decoration:none;transition:background .15s,color .15s}
+.link:hover{background:#f4f4f5;color:#18181b}
+.link:focus-visible,.more:focus-visible{outline:2px solid #1d4ed8;outline-offset:1px}
+.text{color:#a1a1aa}
+.current{color:#18181b;font-weight:600}
+.sep{display:inline-grid;place-items:center;min-width:14px;color:#d4d4d8;font-size:.8rem}
+.more{display:inline-grid;place-items:center;width:30px;height:30px;border:0;border-radius:9px;background:none;color:#71717a;cursor:pointer}
+.more:hover{background:#f4f4f5;color:#18181b}
+
+/* contained: pill container */
+.contained{display:inline-flex;max-width:100%;padding:4px;border:1px solid #e4e4e7;border-radius:99px;background:#fff;box-shadow:0 1px 2px #0000000a}
+.contained .link,.contained .text,.contained .current,.contained .more{border-radius:99px}
+.contained .current{background:#f4f4f5;padding:0 12px}
+
+@media(max-width:640px){
+  .link,.text,.current{max-width:140px}
+}

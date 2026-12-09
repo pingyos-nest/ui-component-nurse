@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fafafa;color:#18181b;font:400 1rem/1.6 "Inter","Sarabun",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
