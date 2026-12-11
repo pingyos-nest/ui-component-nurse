@@ -12,7 +12,7 @@ function Demo({ title, desc, code, children }) {
     <section className={u.card} style={{ display: "grid", gap: 14, alignContent: "start" }}>
       <div><h2 style={{ fontSize: "1rem", fontWeight: 600 }}>{title}</h2><p className={`${u.small} ${u.muted}`}>{desc}</p></div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{children}</div>
-      <pre style={{ margin: 0, padding: 12, borderRadius: 12, background: "#f4f4f5", fontSize: ".75rem", overflowX: "auto", color: "#3f3f46" }}><code>{code}</code></pre>
+      <pre style={{ margin: 0, padding: 12, borderRadius: 12, background: "var(--surface-muted)", fontSize: ".75rem", overflowX: "auto", color: "var(--text-2)" }}><code>{code}</code></pre>
     </section>
   );
 }
@@ -45,7 +45,7 @@ export default function ToastPage() {
           code={`toast("ลบแล้ว", { action: { label: "เลิกทำ", onClick: restore } })`}>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, width: "100%", display: "grid", gap: 6 }}>
             {items.map(x => (
-              <li key={x} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", border: "1px solid #e4e4e7", borderRadius: 12 }}>
+              <li key={x} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", border: "1px solid var(--line)", borderRadius: 12 }}>
                 {x}<button className={`${u.btn} ${u.btnSm}`} style={{ color: "#be123c" }} onClick={() => remove(x)}>ลบ</button>
               </li>
             ))}

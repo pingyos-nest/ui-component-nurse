@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTheme } from "../theme";
 import { Bell, Check, Lock, Palette, Settings, User } from "lucide-react";
 import base from "../dashboard.module.css";
 import u from "../ui.module.css";
@@ -15,7 +16,7 @@ const NOTIFY = [["appt", "นัดหมายใหม่", "เมื่อ�
 export default function SettingsPage() {
   const toast = useToast();
   const [notify, setNotify] = useState({ appt: true, shift: true, mail: false, news: true, digest: false });
-  const [theme, setTheme] = useState("light");
+  const { theme, setTheme } = useTheme();
   const [density, setDensity] = useState("normal");
   const [twoFA, setTwoFA] = useState(false);
   const save = (e, msg = "บันทึกการตั้งค่าแล้ว") => { e?.preventDefault(); toast.success(msg); };
@@ -59,7 +60,7 @@ export default function SettingsPage() {
                 <label className={u.field}>ยืนยันรหัสผ่านใหม่<input type="password" autoComplete="new-password" minLength={8} required /></label>
               </div>
               <button className={u.btnDark} style={{ justifySelf: "end" }}>อัปเดตรหัสผ่าน</button>
-              <div className={u.switchRow} style={{ borderTop: "1px solid #f1f1f3" }}><Switch label="ยืนยันตัวตนสองขั้นตอน (2FA)" description="ใช้รหัส OTP ทุกครั้งที่เข้าสู่ระบบ" className={u.grow} checked={twoFA} onChange={on => { setTwoFA(on); on ? toast.success("เปิดการยืนยันตัวตนสองขั้นตอนแล้ว") : toast.warning("ปิดการยืนยันตัวตนสองขั้นตอนแล้ว", { description: "บัญชีของคุณจะปลอดภัยน้อยลง" }); }} /></div>
+              <div className={u.switchRow} style={{ borderTop: "1px solid var(--line-soft)" }}><Switch label="ยืนยันตัวตนสองขั้นตอน (2FA)" description="ใช้รหัส OTP ทุกครั้งที่เข้าสู่ระบบ" className={u.grow} checked={twoFA} onChange={on => { setTwoFA(on); on ? toast.success("เปิดการยืนยันตัวตนสองขั้นตอนแล้ว") : toast.warning("ปิดการยืนยันตัวตนสองขั้นตอนแล้ว", { description: "บัญชีของคุณจะปลอดภัยน้อยลง" }); }} /></div>
               <div><strong style={{ fontWeight: 600, fontSize: ".9rem" }}>อุปกรณ์ที่เข้าสู่ระบบ</strong>
                 {[["MacBook · Chrome", "กรุงเทพฯ · อุปกรณ์นี้"], ["iPhone · Safari", "กรุงเทพฯ · 2 ชั่วโมงที่แล้ว"]].map(([d, w]) => (
                   <div key={d} className={u.switchRow}><span><strong>{d}</strong><small>{w}</small></span>{!w.includes("อุปกรณ์นี้") && <button type="button" className={`${u.btn} ${u.btnSm}`}>ออกจากระบบ</button>}</div>
@@ -71,15 +72,15 @@ export default function SettingsPage() {
             <div className={u.grid3} style={{ marginBottom: 24 }}>
               {[["light", "สว่าง", "#fff", "#f4f4f5"], ["dark", "มืด", "#18181b", "#3f3f46"], ["system", "ตามระบบ", "linear-gradient(90deg,#fff 50%,#18181b 50%)", "#a1a1aa"]].map(([k, l, bg, bar]) => (
                 <button key={k} aria-pressed={theme === k} onClick={() => { setTheme(k); save(); }}
-                  style={{ font: "inherit", cursor: "pointer", textAlign: "start", padding: 10, borderRadius: 16, background: "#fff", border: `2px solid ${theme === k ? "#7f5d99" : "#e4e4e7"}` }}>
-                  <span style={{ display: "block", height: 70, borderRadius: 10, background: bg, border: "1px solid #e4e4e7", padding: 10 }}><i style={{ display: "block", width: "60%", height: 8, borderRadius: 4, background: bar }} /></span>
-                  <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 8, fontWeight: 500 }}>{l}{theme === k && <Check size={16} color="#7f5d99" />}</span>
+                  style={{ font: "inherit", cursor: "pointer", textAlign: "start", padding: 10, borderRadius: 16, background: "var(--surface)", border: `2px solid ${theme === k ? "var(--secondary)" : "var(--line)"}` }}>
+                  <span style={{ display: "block", height: 70, borderRadius: 10, background: bg, border: "1px solid var(--line)", padding: 10 }}><i style={{ display: "block", width: "60%", height: 8, borderRadius: 4, background: bar }} /></span>
+                  <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 8, fontWeight: 500 }}>{l}{theme === k && <Check size={16} color="var(--secondary)" />}</span>
                 </button>
               ))}
             </div>
             <div className={u.cardTitle}><h2>ความหนาแน่นของข้อมูล</h2></div>
             <Tabs variant="segment" label="ความหนาแน่น" value={density} onChange={setDensity} items={[["compact", "กระชับ"], ["normal", "ปกติ"], ["relaxed", "โปร่ง"]].map(([id, label]) => ({ id, label }))} />
-            <p className={`${u.small} ${u.muted}`} style={{ marginTop: 16 }}>หมายเหตุ: ตัวอย่างนี้บันทึกค่าเฉพาะในหน้าจอ ยังไม่ได้เปลี่ยนธีมของทั้งระบบ</p>
+            <p className={`${u.small} ${u.muted}`} style={{ marginTop: 16 }}>ธีมจะถูกใช้กับทั้งระบบและจำไว้ในเบราว์เซอร์นี้ • ความหนาแน่นยังเป็นตัวอย่างเฉพาะหน้านี้</p>
         </section>) },
       ]} />
     </main>

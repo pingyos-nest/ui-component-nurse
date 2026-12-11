@@ -44,7 +44,7 @@ export default function MailPage() {
         <nav style={{ display: "grid", gap: 4 }} aria-label="โฟลเดอร์">
           {FOLDERS.map(([k, l, I]) => (
             <button key={k} onClick={() => setFolder(k)} aria-current={folder === k ? "page" : undefined}
-              style={{ display: "flex", alignItems: "center", gap: 12, height: 42, padding: "0 14px", borderRadius: 99, border: folder === k ? "1px solid #e4e4e7" : "1px solid transparent", background: folder === k ? "#fff" : "none", font: "inherit", fontWeight: folder === k ? 600 : 500, color: "#18181b", cursor: "pointer", boxShadow: folder === k ? "0 1px 3px #0000000f" : "none" }}>
+              style={{ display: "flex", alignItems: "center", gap: 12, height: 42, padding: "0 14px", borderRadius: 99, border: folder === k ? "1px solid var(--line)" : "1px solid transparent", background: folder === k ? "var(--surface)" : "none", font: "inherit", fontWeight: folder === k ? 600 : 500, color: "var(--text)", cursor: "pointer", boxShadow: folder === k ? "0 1px 3px #0000000f" : "none" }}>
               <I size={18} />{l}{count(k) > 0 && <Badge tone="blue" variant="solid" size="sm" style={{ marginInlineStart: "auto" }}>{count(k)}</Badge>}
             </button>
           ))}
@@ -54,7 +54,7 @@ export default function MailPage() {
           {list.map(m => (
             <button key={m.id} className={u.listBtn} aria-current={m.id === sel} onClick={() => open(m.id)}>
               {m.unread ? <span className={u.dot} style={{ "--c": "#7f5d99", marginTop: 6 }} /> : <span style={{ width: 8 }} />}
-              <div><strong style={{ fontWeight: m.unread ? 700 : 500 }}>{m.from}</strong><p style={{ color: "#18181b", fontWeight: m.unread ? 600 : 400 }}>{m.subject}</p><p>{m.body.replace(/\n/g, " ")}</p></div>
+              <div><strong style={{ fontWeight: m.unread ? 700 : 500 }}>{m.from}</strong><p style={{ color: "var(--text)", fontWeight: m.unread ? 600 : 400 }}>{m.subject}</p><p>{m.body.replace(/\n/g, " ")}</p></div>
               <span className={`${u.small} ${u.muted}`}>{m.time}</span>
             </button>
           ))}
@@ -70,7 +70,7 @@ export default function MailPage() {
             <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: 16 }}>{mail.subject}</h2>
             <div className={u.person} style={{ marginBottom: 20 }}><span className={u.avatar} style={{ "--bg": "#ebe3f2", "--fg": "#7f5d99" }}>{mail.from.replace(/^(ถึง: |นพ\.)/, "").slice(0, 2)}</span>
               <span><strong>{mail.from}</strong><small>{mail.email} · {mail.time}</small></span></div>
-            <p style={{ whiteSpace: "pre-line", lineHeight: 1.8, color: "#3f3f46" }}>{mail.body}</p>
+            <p style={{ whiteSpace: "pre-line", lineHeight: 1.8, color: "var(--text-2)" }}>{mail.body}</p>
             <button className={u.btn} style={{ marginTop: 24 }} onClick={() => setCompose(true)}><Reply size={16} />ตอบกลับ</button>
           </>) : <div className={u.empty}><Mail size={28} />เลือกอีเมลเพื่ออ่าน</div>}
         </article>

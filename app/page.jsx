@@ -98,7 +98,7 @@ function DotMap() {
     <svg viewBox={`0 0 ${cols} ${mapRows}`} className={s.map} role="img" aria-label="แผนที่ผู้รับบริการตามประเทศ">
       {dots.map(({ c, r, color }) => (
         <circle key={`${c}-${r}`} cx={c + 0.5} cy={r + 0.5} r={0.36}
-          fill={color && (!active || active === color) ? color : "#d4d4d8"} opacity={color ? 1 : 0.7} />
+          fill={color && (!active || active === color) ? color : "var(--line-strong)"} opacity={color ? 1 : 0.7} />
       ))}
       {countries.map(k => (
         <Tooltip key={k.name} delay={0} content={<TooltipCard title={k.name}>ผู้รับบริการ {k.value}%</TooltipCard>}>

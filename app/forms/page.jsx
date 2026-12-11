@@ -94,7 +94,7 @@ export default function FormsPage() {
         <CircleCheck size={56} color="#16a34a" />
         <h1 style={{ fontSize: "1.5rem", fontWeight: 600 }}>ลงทะเบียนสำเร็จ</h1>
         <p className={u.muted}>บันทึกข้อมูลของ {v.prefix}{v.first} {v.last} เรียบร้อยแล้ว</p>
-        <p style={{ fontSize: "1.25rem", fontWeight: 600, padding: "10px 20px", background: "#f4f4f5", borderRadius: 12 }}>{done}</p>
+        <p style={{ fontSize: "1.25rem", fontWeight: 600, padding: "10px 20px", background: "var(--surface-muted)", borderRadius: 12 }}>{done}</p>
         <p className={`${u.small} ${u.muted}`}>กรุณามาตามนัดวันที่ {formatThai(v.visitDate)} และแจ้งหมายเลขนี้ที่จุดคัดกรอง แผนก{v.dept}</p>
         <button className={u.btnDark} onClick={reset} style={{ marginTop: 12 }}>ลงทะเบียนรายใหม่</button>
       </section>

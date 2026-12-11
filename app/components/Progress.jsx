@@ -51,7 +51,7 @@ export function ProgressRing({ value = 0, max = 100, size = 96, thickness = 8, t
     <div className={s.ring} style={{ width: size, height: size }} role="progressbar" aria-valuemin={0} aria-valuemax={max}
       aria-valuenow={indeterminate ? undefined : value} aria-label={typeof label === "string" ? label : "ความคืบหน้า"}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className={indeterminate ? s.spinSvg : undefined}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#f1f1f3" strokeWidth={thickness} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line-soft)" strokeWidth={thickness} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color(tone)} strokeWidth={thickness} strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={indeterminate ? c * 0.72 : c * (1 - p / 100)} className={s.ringValue}
           transform={`rotate(-90 ${size / 2} ${size / 2})`} />

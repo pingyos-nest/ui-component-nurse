@@ -42,9 +42,9 @@ export default function Knowledge() {
           <Badge tone={toneOf(cc)}>{cl}</Badge>
           <h1 style={{ fontSize: "1.75rem", fontWeight: 600, margin: "14px 0 8px" }}>{art.title}</h1>
           <p className={u.muted} style={{ display: "flex", gap: 16, fontSize: ".85rem", marginBottom: 24 }}><span><Clock size={14} /> อ่าน {art.read} นาที</span><span><Eye size={14} /> {art.views.toLocaleString()} ครั้ง</span></p>
-          <p style={{ lineHeight: 1.9, color: "#3f3f46" }}>{art.excerpt}</p>
+          <p style={{ lineHeight: 1.9, color: "var(--text-2)" }}>{art.excerpt}</p>
           <h2 style={{ fontSize: "1.1rem", fontWeight: 600, margin: "24px 0 10px" }}>ขั้นตอนปฏิบัติ</h2>
-          <ol style={{ lineHeight: 2, color: "#3f3f46", paddingInlineStart: 20 }}><li>ทบทวนข้อมูลผู้ป่วยและประวัติที่เกี่ยวข้อง</li><li>ปฏิบัติตามแนวทางที่กำหนดและบันทึกผลในระบบ</li><li>รายงานหัวหน้าเวรเมื่อพบความผิดปกติ</li></ol>
+          <ol style={{ lineHeight: 2, color: "var(--text-2)", paddingInlineStart: 20 }}><li>ทบทวนข้อมูลผู้ป่วยและประวัติที่เกี่ยวข้อง</li><li>ปฏิบัติตามแนวทางที่กำหนดและบันทึกผลในระบบ</li><li>รายงานหัวหน้าเวรเมื่อพบความผิดปกติ</li></ol>
           <button className={u.btn} style={{ marginTop: 28 }} aria-pressed={liked.includes(art.id)} onClick={() => setLiked(l => l.includes(art.id) ? l.filter(x => x !== art.id) : [...l, art.id])}>
             <ThumbsUp size={16} fill={liked.includes(art.id) ? "currentColor" : "none"} />เป็นประโยชน์ ({art.likes + (liked.includes(art.id) ? 1 : 0)})
           </button>
@@ -56,7 +56,7 @@ export default function Knowledge() {
   return (
     <main className={base.main}>
       <PageHead icon={BookOpen} title="คลังความรู้" desc="แนวปฏิบัติ คู่มือ และนโยบายสำหรับบุคลากร" />
-      <div className={u.card} style={{ background: "linear-gradient(120deg,#f5f1f8,#fff 60%)", marginBottom: 22, padding: 32 }}>
+      <div className={u.card} style={{ background: "linear-gradient(120deg,#f5f1f8,var(--surface) 60%)", marginBottom: 22, padding: 32 }}>
         <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: 14 }}>ค้นหาความรู้ที่คุณต้องการ</h2>
         <label className={u.search} style={{ width: "min(520px,100%)", height: 48 }}><Search size={18} /><input placeholder="เช่น การให้ยา, แผลกดทับ, นัดหมาย" value={q} onChange={e => setQ(e.target.value)} aria-label="ค้นหาบทความ" /></label>
       </div>

@@ -16,7 +16,7 @@ function Demo({ title, desc, code, children }) {
     <section className={u.card} style={{ display: "grid", gap: 14, alignContent: "start" }}>
       <div><h2 style={{ fontSize: "1rem", fontWeight: 600 }}>{title}</h2><p className={`${u.small} ${u.muted}`}>{desc}</p></div>
       {children}
-      <pre style={{ margin: 0, padding: 12, borderRadius: 12, background: "#f4f4f5", fontSize: ".75rem", overflowX: "auto", color: "#3f3f46" }}><code>{code}</code></pre>
+      <pre style={{ margin: 0, padding: 12, borderRadius: 12, background: "var(--surface-muted)", fontSize: ".75rem", overflowX: "auto", color: "var(--text-2)" }}><code>{code}</code></pre>
     </section>
   );
 }
@@ -69,7 +69,7 @@ export default function DatePickerPage() {
           <h2 style={{ fontSize: "1rem", fontWeight: 600, marginBottom: 12 }}>คีย์ลัด</h2>
           <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "8px 16px", margin: 0, fontSize: ".875rem" }}>
             {[["← → ↑ ↓", "เลื่อนวัน / สัปดาห์"], ["PageUp / PageDown", "เดือนก่อน / ถัดไป"], ["Home / End", "ต้น / ท้ายสัปดาห์"], ["Enter / Space", "เลือกวัน"], ["Esc", "ปิดปฏิทิน"]].map(([k, d]) => (
-              <Fragment key={k}><dt><kbd style={{ padding: "2px 8px", border: "1px solid #e4e4e7", borderRadius: 6, fontSize: ".75rem", background: "#fafafa" }}>{k}</kbd></dt><dd style={{ margin: 0 }} className={u.muted}>{d}</dd></Fragment>
+              <Fragment key={k}><dt><kbd style={{ padding: "2px 8px", border: "1px solid var(--line)", borderRadius: 6, fontSize: ".75rem", background: "var(--surface-2)" }}>{k}</kbd></dt><dd style={{ margin: 0 }} className={u.muted}>{d}</dd></Fragment>
             ))}
           </dl>
         </section>

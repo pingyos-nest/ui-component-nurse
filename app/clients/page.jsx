@@ -33,7 +33,7 @@ export default function Clients() {
           <div className={u.paneHead}><label className={u.search} style={{ width: "100%" }}><Search size={16} /><input placeholder="ค้นหาชื่อ / HN" value={q} onChange={e => setQ(e.target.value)} aria-label="ค้นหาผู้รับบริการ" /></label></div>
           {shown.map(x => (
             <button key={x.id} className={u.listBtn} aria-current={x.id === sel} onClick={() => setSel(x.id)}>
-              <span className={u.avatar} style={{ "--bg": "#f4f4f5" }}>{initials(x.name)}</span>
+              <span className={u.avatar} style={{ "--bg": "var(--surface-muted)" }}>{initials(x.name)}</span>
               <div><strong>{x.name}</strong><p>{x.id} · {x.dept}</p></div>
               <Tooltip content={STATUS[x.status][0]} placement="left"><span className={u.dot} style={{ "--c": STATUS[x.status][1], marginTop: 6 }} /></Tooltip><span className="sr-only">{STATUS[x.status][0]}</span>
             </button>
@@ -68,10 +68,10 @@ export default function Clients() {
           </div>
           <section className={u.card}>
             <div className={u.cardTitle}><h2>ประวัติการรับบริการ</h2></div>
-            <ol style={{ listStyle: "none", margin: 0, padding: 0, borderInlineStart: "2px solid #e4e4e7", paddingInlineStart: 18, display: "grid", gap: 16 }}>
+            <ol style={{ listStyle: "none", margin: 0, padding: 0, borderInlineStart: "2px solid var(--line)", paddingInlineStart: 18, display: "grid", gap: 16 }}>
               {p.visits.map(([d, t]) => (
                 <li key={d} style={{ position: "relative" }}>
-                  <i style={{ position: "absolute", left: -25, top: 6, width: 12, height: 12, borderRadius: "50%", background: "#7f5d99", border: "3px solid #fff" }} />
+                  <i style={{ position: "absolute", left: -25, top: 6, width: 12, height: 12, borderRadius: "50%", background: "#7f5d99", border: "3px solid var(--surface)" }} />
                   <strong style={{ fontWeight: 600 }}>{t}</strong><p className={`${u.small} ${u.muted}`}>{d}</p>
                 </li>
               ))}

@@ -83,19 +83,19 @@ export default function Files() {
             </table></div>
           ) : (
             <div className={u.grid3}>{shown.map(f => { const T = TYPES[f.type]; return (
-              <div key={f.id} style={{ border: "1px solid #e4e4e7", borderRadius: 16, overflow: "hidden" }}>
+              <div key={f.id} style={{ border: "1px solid var(--line)", borderRadius: 16, overflow: "hidden" }}>
                 <div style={{ display: "grid", placeItems: "center", height: 110, background: `color-mix(in srgb,${T.c} 8%,white)`, color: T.c }}><T.icon size={36} /></div>
                 <div style={{ padding: 12 }}><strong style={{ display: "block", fontSize: ".85rem", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.name}</strong><span className={`${u.small} ${u.muted}`}>{f.size} · {f.date}</span></div>
               </div>); })}</div>
           )}
           {!shown.length && <p className={u.empty}>ไม่พบไฟล์</p>}
-          <p className={`${u.small} ${u.muted}`} style={{ textAlign: "center", marginTop: 16, padding: 14, border: "1.5px dashed #e4e4e7", borderRadius: 14 }}>ลากไฟล์มาวางที่นี่เพื่ออัปโหลด</p>
+          <p className={`${u.small} ${u.muted}`} style={{ textAlign: "center", marginTop: 16, padding: 14, border: "1.5px dashed var(--line)", borderRadius: 14 }}>ลากไฟล์มาวางที่นี่เพื่ออัปโหลด</p>
         </section>
 
         <aside className={u.card}>
           <div className={u.cardTitle}><h2>พื้นที่จัดเก็บ</h2></div>
           <p style={{ fontSize: "1.75rem", fontWeight: 600 }}>7.1 GB <span className={`${u.small} ${u.muted}`}>/ 20 GB</span></p>
-          <div style={{ display: "flex", height: 10, borderRadius: 99, overflow: "hidden", margin: "14px 0 18px", background: "#f1f1f3" }}>
+          <div style={{ display: "flex", height: 10, borderRadius: 99, overflow: "hidden", margin: "14px 0 18px", background: "var(--line-soft)" }}>
             {FOLDERS.map(f => <span key={f.name} style={{ width: `${parseFloat(f.size) * (f.size.includes("GB") ? 1000 : 1) / 200}%`, background: f.c }} />)}
           </div>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>

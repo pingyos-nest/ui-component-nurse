@@ -91,7 +91,7 @@ export default function DatePicker({ value, onChange, range = false, label, min,
       {label && <label className={s.label} htmlFor={id}>{label}{required && <b aria-hidden="true"> *</b>}</label>}
       <div className={s.control} data-invalid={!!error || undefined} data-open={open || undefined}>
         <button type="button" id={id} className={s.trigger} onClick={() => open ? setOpen(false) : openPicker()}
-          aria-haspopup="dialog" aria-expanded={open} aria-invalid={!!error || undefined}>
+          aria-haspopup="dialog" aria-expanded={open} aria-invalid={!!error || undefined} aria-required={required || undefined} aria-describedby={error || hint ? `${id}-msg` : undefined}>
           <CalendarDays size={18} />
           <span className={display ? "" : s.placeholder}>{display || placeholder}</span>
         </button>
@@ -100,7 +100,7 @@ export default function DatePicker({ value, onChange, range = false, label, min,
         )}
       </div>
       {name && <input type="hidden" name={name} value={range ? `${value?.start || ""}/${value?.end || ""}` : value || ""} />}
-      {error ? <small className={s.error} role="alert">{error}</small> : hint && <small className={s.hint}>{hint}</small>}
+      {error ? <small id={`${id}-msg`} className={s.error} role="alert">{error}</small> : hint && <small id={`${id}-msg`} className={s.hint}>{hint}</small>}
 
       {open && (
         <div className={s.pop} role="dialog" aria-label={label || "เลือกวันที่"} style={pos ? { position: "fixed", top: pos.top, left: pos.left, right: "auto" } : { visibility: "hidden" }}>

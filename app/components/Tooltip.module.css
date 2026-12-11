@@ -1,13 +1,13 @@
 .tip{position:fixed;inset:auto;margin:0;z-index:2000;display:flex;align-items:center;gap:8px;width:max-content;padding:7px 10px;border:0;border-radius:10px;overflow:visible;
   font:500 .8rem/1.45 "Inter","Sarabun",system-ui,sans-serif;pointer-events:none;animation:in .14s ease-out}
 .tip[data-variant="dark"]{--bg:#18181b;background:var(--bg);color:#fff;box-shadow:0 8px 24px #0000002e}
-.tip[data-variant="light"]{--bg:#fff;background:var(--bg);color:#18181b;border:1px solid #e4e4e7;box-shadow:0 10px 30px #0000001f}
+.tip[data-variant="light"]{--bg:var(--surface);background:var(--bg);color:var(--text);border:1px solid var(--line);box-shadow:0 10px 30px #0000001f}
 .content{min-width:0}
-.kbd{flex:none;padding:1px 6px;border-radius:6px;background:#ffffff1f;color:#d4d4d8;font:600 .7rem "Inter",sans-serif}
-.tip[data-variant="light"] .kbd{background:#f4f4f5;color:#71717a}
+.kbd{flex:none;padding:1px 6px;border-radius:6px;background:#ffffff1f;color:var(--line-strong);font:600 .7rem "Inter",sans-serif}
+.tip[data-variant="light"] .kbd{background:var(--surface-muted);color:var(--muted)}
 
 .arrow{position:absolute;width:8px;height:8px;background:var(--bg);transform:rotate(45deg)}
-.tip[data-variant="light"] .arrow{border:1px solid #e4e4e7}
+.tip[data-variant="light"] .arrow{border:1px solid var(--line)}
 .tip[data-side="top"] .arrow{bottom:-4px;left:calc(var(--arrow) - 4px)}
 .tip[data-side="bottom"] .arrow{top:-4px;left:calc(var(--arrow) - 4px)}
 .tip[data-side="left"] .arrow{right:-4px;top:calc(var(--arrow) - 4px)}

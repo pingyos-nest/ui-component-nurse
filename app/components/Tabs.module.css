@@ -3,42 +3,42 @@
 .listWrap::-webkit-scrollbar{display:none}
 .list{position:relative;display:flex;gap:4px;width:max-content;min-width:100%}
 .fitted .tab{flex:1;justify-content:center}
-.tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border:0;background:none;font:inherit;font-size:.9rem;font-weight:500;color:#71717a;cursor:pointer;white-space:nowrap;transition:color .15s}
-.tab:hover:not(:disabled){color:#18181b}
-.tab[aria-selected="true"]{color:#18181b;font-weight:600}
+.tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border:0;background:none;font:inherit;font-size:.9rem;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .15s}
+.tab:hover:not(:disabled){color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text);font-weight:600}
 .tab:disabled{opacity:.4;cursor:not-allowed}
-.tab:focus-visible{outline:2px solid #7f5d99;outline-offset:-2px;border-radius:10px}
-.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#f4f4f5;color:#52525b;font-size:.72rem;font-style:normal;font-weight:600}
-.tab[aria-selected="true"] .badge{background:#ff7f50;color:#2a1306}
+.tab:focus-visible{outline:2px solid var(--secondary);outline-offset:-2px;border-radius:10px}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--surface-muted);color:var(--text-3);font-size:.72rem;font-style:normal;font-weight:600}
+.tab[aria-selected="true"] .badge{background:var(--primary);color:var(--primary-ink)}
 .panel{padding-top:20px}
-.panel:focus-visible{outline:2px solid #7f5d99;outline-offset:4px;border-radius:8px}
+.panel:focus-visible{outline:2px solid var(--secondary);outline-offset:4px;border-radius:8px}
 .ink{position:absolute;left:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),width .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 
 /* underline */
-.underline .list{gap:8px;border-bottom:1px solid #e4e4e7}
+.underline .list{gap:8px;border-bottom:1px solid var(--line)}
 .underline .tab{padding:0 4px;height:44px}
-.underline .ink{bottom:-1px;height:2px;background:#ff7f50;border-radius:2px}
+.underline .ink{bottom:-1px;height:2px;background:var(--primary);border-radius:2px}
 
 /* pills */
 .pills .list{gap:8px}
-.pills .tab{height:38px;border:1px solid #e4e4e7;border-radius:99px;background:#fff}
-.pills .tab:hover:not(:disabled){background:#f4f4f5}
-.pills .tab[aria-selected="true"]{background:#ff7f50;border-color:#ff7f50;color:#2a1306}
-.pills .tab[aria-selected="true"] .badge{background:#fff;color:#18181b}
+.pills .tab{height:38px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.pills .tab:hover:not(:disabled){background:var(--surface-muted)}
+.pills .tab[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.pills .tab[aria-selected="true"] .badge{background:var(--surface);color:var(--text)}
 
 /* segment */
-.segment .listWrap{display:inline-block;max-width:100%;padding:4px;border-radius:99px;background:#f4f4f5}
+.segment .listWrap{display:inline-block;max-width:100%;padding:4px;border-radius:99px;background:var(--surface-muted)}
 .segment .list{gap:0;min-width:0}
 .segment .tab{height:34px;border-radius:99px}
-.segment .ink{top:0;bottom:0;background:#fff;border-radius:99px;box-shadow:0 1px 3px #0000001f}
+.segment .ink{top:0;bottom:0;background:var(--surface);border-radius:99px;box-shadow:0 1px 3px #0000001f}
 
 /* vertical */
 .vertical{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
 .vertical .listWrap{overflow:visible}
 .vertical .list{flex-direction:column;width:auto}
 .vertical .tab{width:100%;height:44px;padding:0 16px;border:1px solid transparent;border-radius:99px}
-.vertical .tab:hover:not(:disabled){background:#fff}
-.vertical .tab[aria-selected="true"]{background:#fff;border-color:#e4e4e7;box-shadow:0 1px 3px #0000000f}
+.vertical .tab:hover:not(:disabled){background:var(--surface)}
+.vertical .tab[aria-selected="true"]{background:var(--surface);border-color:var(--line);box-shadow:0 1px 3px #0000000f}
 .vertical .tab .badge{margin-inline-start:auto}
 .vertical .panel{padding-top:0}
 

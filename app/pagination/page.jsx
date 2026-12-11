@@ -14,7 +14,7 @@ function Demo({ title, desc, code, children, wide }) {
     <section className={u.card} style={{ display: "grid", gap: 16, alignContent: "start", gridColumn: wide ? "1 / -1" : undefined }}>
       <div><h2 style={{ fontSize: "1rem", fontWeight: 600 }}>{title}</h2><p className={`${u.small} ${u.muted}`}>{desc}</p></div>
       {children}
-      <pre style={{ margin: 0, padding: 12, borderRadius: 12, background: "#f4f4f5", fontSize: ".75rem", overflowX: "auto", color: "#3f3f46" }}><code>{code}</code></pre>
+      <pre style={{ margin: 0, padding: 12, borderRadius: 12, background: "var(--surface-muted)", fontSize: ".75rem", overflowX: "auto", color: "var(--text-2)" }}><code>{code}</code></pre>
     </section>
   );
 }
@@ -67,7 +67,7 @@ export default function PaginationPage() {
 
         <Demo title="แบบจุด" desc="สำหรับสไลด์หรือขั้นตอนไม่กี่หน้า"
           code={`<Pagination variant="minimal" page={p} pages={5} onChange={setP} info={false} />`}>
-          <div style={{ padding: 18, borderRadius: 14, background: "#f4f4f5", textAlign: "center", fontWeight: 600 }}>สไลด์ที่ {dots} / 5</div>
+          <div style={{ padding: 18, borderRadius: 14, background: "var(--surface-muted)", textAlign: "center", fontWeight: 600 }}>สไลด์ที่ {dots} / 5</div>
           <Pagination variant="minimal" page={dots} pages={5} onChange={setDots} info={false} />
         </Demo>
 

@@ -31,7 +31,7 @@ export default function Guide() {
         <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6 }}>
           {STEPS.map((x, i) => (
             <li key={x.title}><button onClick={() => setStep(i)} aria-current={i === step ? "step" : undefined}
-              style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "10px 14px", borderRadius: 16, font: "inherit", textAlign: "start", cursor: "pointer", color: "#18181b", fontWeight: i === step ? 600 : 500, background: i === step ? "#fff" : "none", border: i === step ? "1px solid #e4e4e7" : "1px solid transparent" }}>
+              style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "10px 14px", borderRadius: 16, font: "inherit", textAlign: "start", cursor: "pointer", color: "var(--text)", fontWeight: i === step ? 600 : 500, background: i === step ? "var(--surface)" : "none", border: i === step ? "1px solid var(--line)" : "1px solid transparent" }}>
               <span style={{ display: "grid", placeItems: "center", width: 28, height: 28, borderRadius: "50%", fontSize: ".8rem", fontWeight: 600, flex: "none", background: done.includes(i) ? "#16a34a" : i === step ? "#18181b" : "#f4f4f5", color: done.includes(i) || i === step ? "#fff" : "#71717a" }}>
                 {done.includes(i) ? <Check size={14} /> : i + 1}</span>{x.title}
             </button></li>
@@ -41,7 +41,7 @@ export default function Guide() {
           <div>
             <Badge tone="blue">ขั้นตอนที่ {step + 1}</Badge>
             <h2 style={{ fontSize: "1.5rem", fontWeight: 600, margin: "14px 0 10px" }}>{s.title}</h2>
-            <p style={{ color: "#52525b", lineHeight: 1.9, maxWidth: 560 }}>{s.body}</p>
+            <p style={{ color: "var(--text-3)", lineHeight: 1.9, maxWidth: 560 }}>{s.body}</p>
             <Link href={s.link[0]} className={u.btn} style={{ marginTop: 20 }}>{s.link[1]} <ChevronRight size={16} /></Link>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>

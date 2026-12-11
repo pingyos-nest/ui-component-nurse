@@ -55,7 +55,7 @@ export default function Chats() {
             return (
               <button key={c.id} className={u.listBtn} aria-current={c.id === sel} onClick={() => setSel(c.id)}>
                 <span style={{ position: "relative" }}><span className={u.avatar} style={{ "--bg": c.bg, "--fg": c.fg }}>{c.name.replace(/^นพ\./, "").slice(0, 2)}</span>
-                  {c.online && <i style={{ position: "absolute", right: 0, bottom: 0, width: 10, height: 10, borderRadius: "50%", background: "#16a34a", border: "2px solid #fff" }} />}</span>
+                  {c.online && <i style={{ position: "absolute", right: 0, bottom: 0, width: 10, height: 10, borderRadius: "50%", background: "#16a34a", border: "2px solid var(--surface)" }} />}</span>
                 <div><strong>{c.name}</strong><p>{last.me ? "คุณ: " : ""}{last.text}</p></div>
                 <span className={`${u.small} ${u.muted}`}>{last.time}</span>
               </button>
@@ -69,17 +69,17 @@ export default function Chats() {
               <span><strong>{chat.name}</strong><small style={{ color: chat.online ? "#16a34a" : "#71717a" }}>{chat.online ? "ออนไลน์" : "ออฟไลน์"}</small></span></span>
             <span><button className={u.icon} aria-label="โทร"><Phone size={18} /></button><button className={u.icon} aria-label="วิดีโอคอล"><Video size={18} /></button></span>
           </header>
-          <div style={{ overflowY: "auto", padding: 20, display: "flex", flexDirection: "column", gap: 12, background: "#fafafa" }} aria-live="polite">
+          <div style={{ overflowY: "auto", padding: 20, display: "flex", flexDirection: "column", gap: 12, background: "var(--surface-2)" }} aria-live="polite">
             {chat.msgs.map((m, i) => (
               <div key={i} style={{ alignSelf: m.me ? "flex-end" : "flex-start", maxWidth: "75%" }}>
                 {m.who && !m.me && <small className={u.muted} style={{ fontSize: ".75rem", marginInlineStart: 4 }}>{m.who}</small>}
-                <p style={{ padding: "10px 14px", borderRadius: 18, borderEndEndRadius: m.me ? 6 : 18, borderEndStartRadius: m.me ? 18 : 6, background: m.me ? "#18181b" : "#fff", color: m.me ? "#fff" : "#18181b", border: m.me ? 0 : "1px solid #e4e4e7", fontSize: ".9rem" }}>{m.text}</p>
+                <p style={{ padding: "10px 14px", borderRadius: 18, borderEndEndRadius: m.me ? 6 : 18, borderEndStartRadius: m.me ? 18 : 6, background: m.me ? "var(--text)" : "var(--surface)", color: m.me ? "var(--surface)" : "var(--text)", border: m.me ? 0 : "1px solid var(--line)", fontSize: ".9rem" }}>{m.text}</p>
                 <small className={u.muted} style={{ display: "block", fontSize: ".7rem", textAlign: m.me ? "end" : "start", marginTop: 4 }}>{m.time}</small>
               </div>
             ))}
             <span ref={end} />
           </div>
-          <form onSubmit={send} style={{ display: "flex", gap: 8, alignItems: "center", padding: 12, borderTop: "1px solid #f1f1f3" }}>
+          <form onSubmit={send} style={{ display: "flex", gap: 8, alignItems: "center", padding: 12, borderTop: "1px solid var(--line-soft)" }}>
             <button type="button" className={u.icon} aria-label="แนบไฟล์"><Paperclip size={18} /></button>
             <label className={u.search} style={{ flex: 1, width: "auto" }}><input value={text} onChange={e => setText(e.target.value)} placeholder="พิมพ์ข้อความ..." aria-label="ข้อความ" /><Smile size={18} /></label>
             <button className={u.btnDark} style={{ width: 42, padding: 0 }} aria-label="ส่ง"><Send size={16} /></button>

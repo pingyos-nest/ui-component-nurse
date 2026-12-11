@@ -104,7 +104,7 @@ export default function Select({ label, options, value: valueProp, defaultValue,
       {label && <label className={s.label} htmlFor={id}>{label}{required && <b aria-hidden="true"> *</b>}</label>}
       <div className={`${s.control} ${size === "sm" ? s.sm : ""}`} data-open={open || undefined} data-invalid={!!error || undefined} data-disabled={disabled || undefined}>
         <button ref={btn} id={id} type="button" className={s.trigger} disabled={disabled}
-          aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-l`} aria-invalid={!!error || undefined}
+          aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-l`} aria-invalid={!!error || undefined} aria-required={required || undefined} aria-describedby={error || hint ? `${id}-msg` : undefined}
           onClick={() => (open ? close() : setOpen(true))} onKeyDown={onBtnKey}>
           {!chosen.length && <span className={s.placeholder}>{placeholder}</span>}
           {!multiple && chosen[0] && <span className={s.value}>{chosen[0].icon}{chosen[0].label}</span>}
@@ -125,7 +125,7 @@ export default function Select({ label, options, value: valueProp, defaultValue,
         <ChevronDown size={18} className={s.chev} aria-hidden="true" />
       </div>
       {name && <input type="hidden" name={name} value={multiple ? selected.join(",") : selected[0] ?? ""} />}
-      {error ? <small className={s.error} role="alert">{error}</small> : hint && <small className={s.hint}>{hint}</small>}
+      {error ? <small id={`${id}-msg`} className={s.error} role="alert">{error}</small> : hint && <small id={`${id}-msg`} className={s.hint}>{hint}</small>}
 
       {open && pos && (
         <div ref={panel} className={s.panel} style={{ position: "fixed", ...pos, maxHeight: undefined }} onKeyDown={onKey}>

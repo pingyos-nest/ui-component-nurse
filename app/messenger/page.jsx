@@ -59,12 +59,12 @@ export default function Messenger() {
           <div className={u.cardTitle}><h2>ประกาศที่ส่งแล้ว</h2><span className={`${u.small} ${u.muted}`}>{items.length} รายการ</span></div>
           <div style={{ display: "grid", gap: 12 }}>
             {items.map(it => (
-              <article key={it.id} style={{ border: "1px solid #e4e4e7", borderRadius: 16, padding: 16, borderInlineStart: it.urgent ? "3px solid #e11d48" : "1px solid #e4e4e7" }}>
+              <article key={it.id} style={{ border: "1px solid var(--line)", borderRadius: 16, padding: 16, borderInlineStart: it.urgent ? "3px solid #e11d48" : "1px solid #e4e4e7" }}>
                 <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 6 }}>
                   <strong style={{ fontWeight: 600, flex: 1 }}>{it.title}</strong>
                   {it.urgent && <Badge tone="red">ด่วน</Badge>}
                 </div>
-                <p style={{ fontSize: ".875rem", color: "#52525b", marginBottom: 12 }}>{it.body}</p>
+                <p style={{ fontSize: ".875rem", color: "var(--text-3)", marginBottom: 12 }}>{it.body}</p>
                 <div className={`${u.small} ${u.muted}`} style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
                   <span>{it.date}</span><span>ถึง: {it.to.map(k => GROUPS.find(g => g[0] === k)[1]).join(", ")}</span>
                   <span style={{ marginInlineStart: "auto", display: "flex", alignItems: "center", gap: 4 }}><CheckCheck size={14} color="#7f5d99" />อ่านแล้ว {it.read}%</span>

@@ -24,14 +24,14 @@ function Bars({ data }) {
   const max = Math.max(...data.opd) * 1.1, H = 220;
   return (
     <div style={{ position: "relative" }}>
-      <div style={{ display: "flex", alignItems: "flex-end", gap: "2%", height: H, borderBottom: "1px solid #e4e4e7", padding: "0 4px" }} role="img" aria-label="กราฟแท่งจำนวนผู้ป่วยนอกและผู้ป่วยใน">
+      <div style={{ display: "flex", alignItems: "flex-end", gap: "2%", height: H, borderBottom: "1px solid var(--line)", padding: "0 4px" }} role="img" aria-label="กราฟแท่งจำนวนผู้ป่วยนอกและผู้ป่วยใน">
         {data.labels.map((l, i) => (
           <div key={l} style={{ flex: 1, display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 3, height: "100%", position: "relative" }}
             onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
             <span style={{ width: "42%", maxWidth: 22, height: `${(data.opd[i] / max) * 100}%`, background: hover === null || hover === i ? "#7f5d99" : "#d8cae4", borderRadius: "6px 6px 0 0", transition: "background .15s" }} />
             <span style={{ width: "42%", maxWidth: 22, height: `${(data.ipd[i] / max) * 100}%`, background: hover === null || hover === i ? "#bfa9d1" : "#ebe3f2", borderRadius: "6px 6px 0 0" }} />
             {hover === i && (
-              <div style={{ position: "absolute", bottom: "100%", zIndex: 2, background: "#fff", border: "1px solid #e4e4e7", borderRadius: 10, padding: "8px 12px", fontSize: ".8rem", whiteSpace: "nowrap", boxShadow: "0 8px 24px #0000001a" }}>
+              <div style={{ position: "absolute", bottom: "100%", zIndex: 2, background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 10, padding: "8px 12px", fontSize: ".8rem", whiteSpace: "nowrap", boxShadow: "0 8px 24px #0000001a" }}>
                 <strong>{l}</strong><br />ผู้ป่วยนอก {data.opd[i].toLocaleString()}<br />ผู้ป่วยใน {data.ipd[i].toLocaleString()}
               </div>
             )}

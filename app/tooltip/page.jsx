@@ -13,7 +13,7 @@ function Demo({ title, desc, code, children }) {
     <section className={u.card} style={{ display: "grid", gap: 16, alignContent: "start" }}>
       <div><h2 style={{ fontSize: "1rem", fontWeight: 600 }}>{title}</h2><p className={`${u.small} ${u.muted}`}>{desc}</p></div>
       {children}
-      <pre style={{ margin: 0, padding: 12, borderRadius: 12, background: "#f4f4f5", fontSize: ".75rem", overflowX: "auto", color: "#3f3f46" }}><code>{code}</code></pre>
+      <pre style={{ margin: 0, padding: 12, borderRadius: 12, background: "var(--surface-muted)", fontSize: ".75rem", overflowX: "auto", color: "var(--text-2)" }}><code>{code}</code></pre>
     </section>
   );
 }
@@ -37,7 +37,7 @@ export default function TooltipPage() {
         <Demo title="ปุ่มไอคอน + คีย์ลัด" desc="ปุ่มที่มีแค่ไอคอนควรมี Tooltip บอกความหมายเสมอ"
           code={`<Tooltip content="ตัวหนา" shortcut="⌘B"><button aria-label="ตัวหนา">…</button></Tooltip>`}>
           <Row>
-            <div style={{ display: "flex", gap: 2, padding: 4, borderRadius: 12, border: "1px solid #e4e4e7" }}>
+            <div style={{ display: "flex", gap: 2, padding: 4, borderRadius: 12, border: "1px solid var(--line)" }}>
               {[[Bold, "ตัวหนา", "⌘B"], [Italic, "ตัวเอียง", "⌘I"], [Underline, "ขีดเส้นใต้", "⌘U"]].map(([I, l, k]) => (
                 <Tooltip key={l} content={l} shortcut={k}><button className={u.icon} aria-label={l}><I size={17} /></button></Tooltip>
               ))}
@@ -72,7 +72,7 @@ export default function TooltipPage() {
         <Demo title="ข้อความถูกตัด / ปุ่มที่กดไม่ได้" desc="แสดงชื่อเต็มเมื่อข้อความยาวเกิน • อธิบายเหตุผลที่ปุ่มกดไม่ได้"
           code={`<Tooltip content={fullName}><span className="truncate">…</span></Tooltip>\n<Tooltip content="เหตุผล"><span tabIndex={0}><button disabled/></span></Tooltip>`}>
           <Tooltip content="แบบฟอร์มคัดกรองผู้ป่วยโรคเรื้อรังประจำปี 2569 ฉบับปรับปรุงครั้งที่ 3.pdf">
-            <span tabIndex={0} style={{ display: "block", maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", padding: "8px 12px", border: "1px solid #e4e4e7", borderRadius: 12 }}>
+            <span tabIndex={0} style={{ display: "block", maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", padding: "8px 12px", border: "1px solid var(--line)", borderRadius: 12 }}>
               แบบฟอร์มคัดกรองผู้ป่วยโรคเรื้อรังประจำปี 2569 ฉบับปรับปรุงครั้งที่ 3.pdf
             </span>
           </Tooltip>

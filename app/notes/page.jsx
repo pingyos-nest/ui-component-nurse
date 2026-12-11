@@ -42,7 +42,7 @@ export default function Notes() {
             <button key={n.id} className={u.listBtn} aria-current={n.id === sel} onClick={() => setSel(n.id)}>
               <span className={u.dot} style={{ "--c": n.color, marginTop: 6 }} />
               <div><strong>{n.title || "ไม่มีชื่อ"}</strong><p>{n.body.split("\n")[0] || "ไม่มีเนื้อหา"}</p><p>{n.updated}</p></div>
-              {n.pinned && <Pin size={14} color="#71717a" />}
+              {n.pinned && <Pin size={14} color="var(--muted)" />}
             </button>
           ))}
           {!list.length && <p className={u.empty}>ไม่พบบันทึก</p>}
@@ -53,7 +53,7 @@ export default function Notes() {
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
               {COLORS.map(c => (
                 <button key={c} aria-label={`สี ${c}`} aria-pressed={note.color === c} onClick={() => update({ color: c })}
-                  style={{ width: 22, height: 22, borderRadius: "50%", background: c, border: note.color === c ? "3px solid #fff" : 0, boxShadow: note.color === c ? `0 0 0 2px ${c}` : "none", cursor: "pointer" }} />
+                  style={{ width: 22, height: 22, borderRadius: "50%", background: c, border: note.color === c ? "3px solid var(--surface)" : 0, boxShadow: note.color === c ? `0 0 0 2px ${c}` : "none", cursor: "pointer" }} />
               ))}
               <span className={`${u.small} ${u.muted}`} style={{ marginInlineStart: "auto" }}>แก้ไขล่าสุด {note.updated}</span>
               <button className={u.icon} aria-label={note.pinned ? "เลิกปักหมุด" : "ปักหมุด"} onClick={() => update({ pinned: !note.pinned })}>{note.pinned ? <PinOff size={16} /> : <Pin size={16} />}</button>
@@ -62,7 +62,7 @@ export default function Notes() {
             <input value={note.title} onChange={e => update({ title: e.target.value })} aria-label="หัวข้อ" placeholder="หัวข้อ"
               style={{ font: "inherit", fontSize: "1.4rem", fontWeight: 600, border: 0, outline: 0, padding: 0 }} />
             <textarea value={note.body} onChange={e => update({ body: e.target.value })} aria-label="เนื้อหา" placeholder="เริ่มพิมพ์..."
-              style={{ font: "inherit", lineHeight: 1.8, border: 0, outline: 0, resize: "none", padding: 0, color: "#3f3f46" }} />
+              style={{ font: "inherit", lineHeight: 1.8, border: 0, outline: 0, resize: "none", padding: 0, color: "var(--text-2)" }} />
           </>) : <div className={u.empty}>เลือกหรือสร้างบันทึกใหม่</div>}
         </section>
       </div>

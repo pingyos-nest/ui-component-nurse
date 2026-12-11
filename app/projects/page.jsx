@@ -11,7 +11,7 @@ import { ProgressBar } from "../components/Progress";
 import PageHead from "../page-head";
 
 const COLS = [
-  { id: "todo", label: "ต้องทำ", c: "#71717a" },
+  { id: "todo", label: "ต้องทำ", c: "var(--muted)" },
   { id: "doing", label: "กำลังดำเนินการ", c: "#7f5d99" },
   { id: "done", label: "เสร็จแล้ว", c: "#16a34a" },
 ];
@@ -82,7 +82,7 @@ export default function Projects() {
             const list = shown.filter(t => t.col === c.id);
             return (
               <section key={c.id} onDragOver={e => e.preventDefault()} onDrop={e => move(e.dataTransfer.getData("id"), c.id)}
-                style={{ background: "#f4f4f5", borderRadius: 22, padding: 12, display: "grid", gap: 12, minHeight: 200 }}>
+                style={{ background: "var(--surface-muted)", borderRadius: 22, padding: 12, display: "grid", gap: 12, minHeight: 200 }}>
                 <header style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 6px" }}>
                   <span className={u.dot} style={{ "--c": c.c }} /><h2 style={{ fontSize: ".95rem", fontWeight: 600 }}>{c.label}</h2>
                   <Badge variant="outline" size="sm">{list.length}</Badge>
