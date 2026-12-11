@@ -1,0 +1,37 @@
+.avatar{position:relative;display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--av-bg);color:var(--av-fg);font-weight:600;font-size:.85rem;line-height:1;vertical-align:middle;user-select:none}
+.rounded{border-radius:28%}
+.img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.initials{text-transform:uppercase}
+
+.xs{width:24px;height:24px;font-size:.6rem}
+.sm{width:32px;height:32px;font-size:.72rem}
+.md{width:40px;height:40px;font-size:.85rem}
+.lg{width:56px;height:56px;font-size:1.1rem}
+.xl{width:80px;height:80px;font-size:1.5rem}
+
+/* deterministic palette (soft tones from design tokens) */
+.avatar[data-c="0"]{--av-bg:var(--secondary-soft);--av-fg:var(--secondary)}
+.avatar[data-c="1"]{--av-bg:var(--primary-soft);--av-fg:var(--primary)}
+.avatar[data-c="2"]{--av-bg:var(--success-soft);--av-fg:var(--success)}
+.avatar[data-c="3"]{--av-bg:var(--warning-soft);--av-fg:var(--warning)}
+.avatar[data-c="4"]{--av-bg:var(--danger-soft);--av-fg:var(--danger)}
+.avatar[data-c="5"]{--av-bg:var(--info-soft);--av-fg:var(--info-ink)}
+.avatar[data-c="6"]{--av-bg:var(--surface-muted);--av-fg:var(--text-2)}
+.avatar[data-c="7"]{--av-bg:var(--secondary);--av-fg:var(--secondary-ink)}
+.more{--av-bg:var(--surface-muted);--av-fg:var(--text-3);font-size:.75em}
+
+.ring{box-shadow:0 0 0 2px var(--surface)}
+
+.status{position:absolute;right:0;bottom:0;width:28%;height:28%;min-width:8px;min-height:8px;border-radius:50%;box-shadow:0 0 0 2px var(--surface);background:var(--subtle)}
+.rounded .status{right:-2px;bottom:-2px}
+.status[data-status="online"]{background:var(--success)}
+.status[data-status="busy"]{background:var(--danger)}
+.status[data-status="away"]{background:var(--warning)}
+.status[data-status="offline"]{background:var(--subtle)}
+
+.group{display:inline-flex;align-items:center}
+.group>*+*{margin-inline-start:-10px}
+.g_xs>*+*{margin-inline-start:-6px}
+.g_sm>*+*{margin-inline-start:-8px}
+.g_lg>*+*{margin-inline-start:-14px}
+.g_xl>*+*{margin-inline-start:-20px}
