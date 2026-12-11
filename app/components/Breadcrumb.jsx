@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronRight, Ellipsis, House } from "lucide-react";
 import { DropdownMenu } from "./Select";
-import { navLinks, navMain, navMore, navTop } from "../nav";
+import { allRoutes } from "../nav";
 import s from "./Breadcrumb.module.css";
 import Tooltip from "./Tooltip";
 
@@ -61,17 +61,14 @@ export default function Breadcrumb({ items, separator = "chevron", variant = "pl
   );
 }
 
-const ROUTES = [...navMain, ...navMore, ...navLinks, ...navTop];
-const GROUP = path => navMain.some(n => n.href === path) ? "เมนูหลัก" : navMore.some(n => n.href === path) ? "เพิ่มเติม" : navLinks.some(n => n.href === path) ? "ลิงก์" : null;
 
 /** Breadcrumb built from the current URL + nav.js labels. Extra trailing items (e.g. a record) can be appended. */
 export function AutoBreadcrumb({ extra = [], ...props }) {
   const path = usePathname();
-  const route = ROUTES.find(r => r.href === path);
+  const route = allRoutes.find(r => r.href === path);
   const items = [{ label: "แดชบอร์ด", href: "/", icon: House }];
   if (path !== "/" && route) {
-    const g = GROUP(path);
-    if (g) items.push({ label: g });
+    if (route.group) items.push({ label: route.group });
     items.push({ label: route.label, href: extra.length ? path : undefined, icon: route.icon });
   }
   return <Breadcrumb items={[...items, ...extra]} {...props} />;
