@@ -53,7 +53,7 @@ export default function MailPage() {
           <div className={u.paneHead}><h2>{FOLDERS.find(f => f[0] === folder)[1]}</h2><span className={`${u.small} ${u.muted}`}>{list.length} ฉบับ</span></div>
           {list.map(m => (
             <button key={m.id} className={u.listBtn} aria-current={m.id === sel} onClick={() => open(m.id)}>
-              {m.unread ? <span className={u.dot} style={{ "--c": "#1d4ed8", marginTop: 6 }} /> : <span style={{ width: 8 }} />}
+              {m.unread ? <span className={u.dot} style={{ "--c": "#7f5d99", marginTop: 6 }} /> : <span style={{ width: 8 }} />}
               <div><strong style={{ fontWeight: m.unread ? 700 : 500 }}>{m.from}</strong><p style={{ color: "#18181b", fontWeight: m.unread ? 600 : 400 }}>{m.subject}</p><p>{m.body.replace(/\n/g, " ")}</p></div>
               <span className={`${u.small} ${u.muted}`}>{m.time}</span>
             </button>
@@ -68,7 +68,7 @@ export default function MailPage() {
               <button className={u.icon} aria-label="ลบ" onClick={() => move(mail, "trash", "ย้ายไปถังขยะแล้ว")}><Trash2 size={18} /></button>
             </div>
             <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: 16 }}>{mail.subject}</h2>
-            <div className={u.person} style={{ marginBottom: 20 }}><span className={u.avatar} style={{ "--bg": "#dbeafe", "--fg": "#1d4ed8" }}>{mail.from.replace(/^(ถึง: |นพ\.)/, "").slice(0, 2)}</span>
+            <div className={u.person} style={{ marginBottom: 20 }}><span className={u.avatar} style={{ "--bg": "#ebe3f2", "--fg": "#7f5d99" }}>{mail.from.replace(/^(ถึง: |นพ\.)/, "").slice(0, 2)}</span>
               <span><strong>{mail.from}</strong><small>{mail.email} · {mail.time}</small></span></div>
             <p style={{ whiteSpace: "pre-line", lineHeight: 1.8, color: "#3f3f46" }}>{mail.body}</p>
             <button className={u.btn} style={{ marginTop: 24 }} onClick={() => setCompose(true)}><Reply size={16} />ตอบกลับ</button>

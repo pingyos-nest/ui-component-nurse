@@ -5,7 +5,7 @@
 .link span,.text span,.current span{overflow:hidden;text-overflow:ellipsis}
 .link{border:0;background:none;font:inherit;cursor:pointer;color:#71717a;text-decoration:none;transition:background .15s,color .15s}
 .link:hover{background:#f4f4f5;color:#18181b}
-.link:focus-visible,.more:focus-visible{outline:2px solid #1d4ed8;outline-offset:1px}
+.link:focus-visible,.more:focus-visible{outline:2px solid #7f5d99;outline-offset:1px}
 .text{color:#a1a1aa}
 .current{color:#18181b;font-weight:600}
 .sep{display:inline-grid;place-items:center;min-width:14px;color:#d4d4d8;font-size:.8rem}

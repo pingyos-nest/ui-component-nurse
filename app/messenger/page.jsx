@@ -31,7 +31,7 @@ export default function Messenger() {
     setItems(it => [{ id: Date.now(), ...form, to, date: "วันนี้", read: 0 }, ...it]);
     toast.success("ส่งประกาศเรียบร้อย", { description: `“${form.title}” ถึง ${reach} คน` }); setForm({ title: "", body: "", urgent: false });
   }
-  const chip = (on, c = "#1d4ed8") => ({ display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 99, font: "inherit", fontSize: ".85rem", fontWeight: 500, cursor: "pointer", border: `1px solid ${on ? c : "#e4e4e7"}`, background: on ? `color-mix(in srgb,${c} 8%,white)` : "#fff", color: on ? c : "#3f3f46" });
+  const chip = (on, c = "#7f5d99") => ({ display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 99, font: "inherit", fontSize: ".85rem", fontWeight: 500, cursor: "pointer", border: `1px solid ${on ? c : "#e4e4e7"}`, background: on ? `color-mix(in srgb,${c} 8%,white)` : "#fff", color: on ? c : "#3f3f46" });
 
   return (
     <main className={base.main}>
@@ -67,7 +67,7 @@ export default function Messenger() {
                 <p style={{ fontSize: ".875rem", color: "#52525b", marginBottom: 12 }}>{it.body}</p>
                 <div className={`${u.small} ${u.muted}`} style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
                   <span>{it.date}</span><span>ถึง: {it.to.map(k => GROUPS.find(g => g[0] === k)[1]).join(", ")}</span>
-                  <span style={{ marginInlineStart: "auto", display: "flex", alignItems: "center", gap: 4 }}><CheckCheck size={14} color="#1d4ed8" />อ่านแล้ว {it.read}%</span>
+                  <span style={{ marginInlineStart: "auto", display: "flex", alignItems: "center", gap: 4 }}><CheckCheck size={14} color="#7f5d99" />อ่านแล้ว {it.read}%</span>
                 </div>
               </article>
             ))}

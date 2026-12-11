@@ -48,7 +48,7 @@ export default function SelectPage() {
           code={`<Select label="สถานะ" options={[{ value: "pending", label: "รอตรวจสอบ" }, …]}\n  value={status} onChange={setStatus} />`}>
           <Select label="สถานะ" value={status} onChange={setStatus} options={[
             { value: "pending", label: "รอตรวจสอบ", icon: <span className={u.dot} style={{ "--c": "#be123c" }} /> },
-            { value: "confirmed", label: "ยืนยันแล้ว", icon: <span className={u.dot} style={{ "--c": "#1d4ed8" }} /> },
+            { value: "confirmed", label: "ยืนยันแล้ว", icon: <span className={u.dot} style={{ "--c": "#7f5d99" }} /> },
             { value: "complete", label: "เสร็จสิ้น", icon: <span className={u.dot} style={{ "--c": "#15803d" }} /> },
           ]} />
           <Out v={status} />

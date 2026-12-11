@@ -28,8 +28,8 @@ function Bars({ data }) {
         {data.labels.map((l, i) => (
           <div key={l} style={{ flex: 1, display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 3, height: "100%", position: "relative" }}
             onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
-            <span style={{ width: "42%", maxWidth: 22, height: `${(data.opd[i] / max) * 100}%`, background: hover === null || hover === i ? "#1d4ed8" : "#bfdbfe", borderRadius: "6px 6px 0 0", transition: "background .15s" }} />
-            <span style={{ width: "42%", maxWidth: 22, height: `${(data.ipd[i] / max) * 100}%`, background: hover === null || hover === i ? "#93c5fd" : "#dbeafe", borderRadius: "6px 6px 0 0" }} />
+            <span style={{ width: "42%", maxWidth: 22, height: `${(data.opd[i] / max) * 100}%`, background: hover === null || hover === i ? "#7f5d99" : "#d8cae4", borderRadius: "6px 6px 0 0", transition: "background .15s" }} />
+            <span style={{ width: "42%", maxWidth: 22, height: `${(data.ipd[i] / max) * 100}%`, background: hover === null || hover === i ? "#bfa9d1" : "#ebe3f2", borderRadius: "6px 6px 0 0" }} />
             {hover === i && (
               <div style={{ position: "absolute", bottom: "100%", zIndex: 2, background: "#fff", border: "1px solid #e4e4e7", borderRadius: 10, padding: "8px 12px", fontSize: ".8rem", whiteSpace: "nowrap", boxShadow: "0 8px 24px #0000001a" }}>
                 <strong>{l}</strong><br />ผู้ป่วยนอก {data.opd[i].toLocaleString()}<br />ผู้ป่วยใน {data.ipd[i].toLocaleString()}
@@ -40,8 +40,8 @@ function Bars({ data }) {
       </div>
       <div style={{ display: "flex", gap: "2%", padding: "8px 4px 0" }}>{data.labels.map(l => <span key={l} className={`${u.small} ${u.muted}`} style={{ flex: 1, textAlign: "center" }}>{l}</span>)}</div>
       <div className={u.small} style={{ display: "flex", justifyContent: "center", gap: 20, marginTop: 14 }}>
-        <span style={{ display: "flex", alignItems: "center", gap: 6 }}><span className={u.dot} style={{ "--c": "#1d4ed8" }} />ผู้ป่วยนอก</span>
-        <span style={{ display: "flex", alignItems: "center", gap: 6 }}><span className={u.dot} style={{ "--c": "#93c5fd" }} />ผู้ป่วยใน</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 6 }}><span className={u.dot} style={{ "--c": "#7f5d99" }} />ผู้ป่วยนอก</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 6 }}><span className={u.dot} style={{ "--c": "#bfa9d1" }} />ผู้ป่วยใน</span>
       </div>
     </div>
   );

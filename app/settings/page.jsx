@@ -28,7 +28,7 @@ export default function SettingsPage() {
             <form className={u.form} onSubmit={save}>
               <div className={u.cardTitle}><h2>ข้อมูลส่วนตัว</h2></div>
               <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                <span className={u.avatar} style={{ width: 72, height: 72, fontSize: "1.25rem", "--bg": "#dbeafe", "--fg": "#1d4ed8" }}>พย</span>
+                <span className={u.avatar} style={{ width: 72, height: 72, fontSize: "1.25rem", "--bg": "#ebe3f2", "--fg": "#7f5d99" }}>พย</span>
                 <div style={{ display: "flex", gap: 8 }}><button type="button" className={u.btn}>เปลี่ยนรูป</button><button type="button" className={u.btn} style={{ color: "#be123c" }}>ลบ</button></div>
               </div>
               <div className={u.grid2}>
@@ -71,9 +71,9 @@ export default function SettingsPage() {
             <div className={u.grid3} style={{ marginBottom: 24 }}>
               {[["light", "สว่าง", "#fff", "#f4f4f5"], ["dark", "มืด", "#18181b", "#3f3f46"], ["system", "ตามระบบ", "linear-gradient(90deg,#fff 50%,#18181b 50%)", "#a1a1aa"]].map(([k, l, bg, bar]) => (
                 <button key={k} aria-pressed={theme === k} onClick={() => { setTheme(k); save(); }}
-                  style={{ font: "inherit", cursor: "pointer", textAlign: "start", padding: 10, borderRadius: 16, background: "#fff", border: `2px solid ${theme === k ? "#1d4ed8" : "#e4e4e7"}` }}>
+                  style={{ font: "inherit", cursor: "pointer", textAlign: "start", padding: 10, borderRadius: 16, background: "#fff", border: `2px solid ${theme === k ? "#7f5d99" : "#e4e4e7"}` }}>
                   <span style={{ display: "block", height: 70, borderRadius: 10, background: bg, border: "1px solid #e4e4e7", padding: 10 }}><i style={{ display: "block", width: "60%", height: 8, borderRadius: 4, background: bar }} /></span>
-                  <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 8, fontWeight: 500 }}>{l}{theme === k && <Check size={16} color="#1d4ed8" />}</span>
+                  <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 8, fontWeight: 500 }}>{l}{theme === k && <Check size={16} color="#7f5d99" />}</span>
                 </button>
               ))}
             </div>

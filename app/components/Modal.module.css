@@ -21,7 +21,7 @@
 .titles{flex:1;min-width:0}
 .titles h2{font-size:1.1rem;font-weight:600;line-height:1.4}
 .titles p{margin-top:4px;color:#71717a;font-size:.9rem;line-height:1.6}
-.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;background:#eff6ff;color:#1d4ed8}
+.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;background:#f5f1f8;color:#7f5d99}
 .icon[data-tone="danger"]{background:#fff1f2;color:#e11d48}
 .icon[data-tone="success"]{background:#f0fdf4;color:#16a34a}
 .close{display:grid;place-items:center;width:36px;height:36px;margin:-6px -6px 0 0;border:0;border-radius:50%;background:none;color:#71717a;cursor:pointer;flex:none}
@@ -33,11 +33,11 @@
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;border:1px solid #e4e4e7;background:#fff;color:#18181b;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
 .btn:hover{background:#f4f4f5}
-.btn_primary{background:#18181b;border-color:#18181b;color:#fff}
-.btn_primary:hover{background:#3f3f46}
+.btn_primary{background:#ff7f50;border-color:#ff7f50;color:#2a1306}
+.btn_primary:hover{background:#ff6a33}
 .btn_danger{background:#e11d48;border-color:#e11d48;color:#fff}
 .btn_danger:hover{background:#be123c}
-.btn:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.btn:focus-visible{outline:2px solid #7f5d99;outline-offset:2px}
 
 @media(max-width:640px){
   .center{margin:auto 0 0;width:100vw !important;max-width:100vw}

@@ -67,5 +67,5 @@ export function StatusDot({ status = "online", label }) {
 }
 
 /** Map a hex accent color used in page data to the closest Badge tone. */
-const HEX_TONE = { "#1d4ed8": "blue", "#2563eb": "blue", "#e11d48": "red", "#be123c": "red", "#16a34a": "green", "#15803d": "green", "#f59e0b": "amber", "#d97706": "amber", "#b45309": "amber", "#7c3aed": "violet", "#6d28d9": "violet" };
+const HEX_TONE = { "#7f5d99": "blue", "#6d4d87": "blue", "#e11d48": "red", "#be123c": "red", "#16a34a": "green", "#15803d": "green", "#f59e0b": "amber", "#d97706": "amber", "#b45309": "amber", "#7c3aed": "violet", "#6d28d9": "violet" };
 export const toneOf = hex => HEX_TONE[String(hex).toLowerCase()] || "neutral";

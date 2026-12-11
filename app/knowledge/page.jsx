@@ -9,7 +9,7 @@ import { Badge, toneOf } from "../components/Alert";
 import Breadcrumb from "../components/Breadcrumb";
 import PageHead from "../page-head";
 
-const CATS = { all: ["ทั้งหมด", "#18181b"], care: ["การพยาบาล", "#1d4ed8"], safety: ["ความปลอดภัย", "#e11d48"], system: ["การใช้ระบบ", "#7c3aed"], policy: ["นโยบาย", "#16a34a"] };
+const CATS = { all: ["ทั้งหมด", "#18181b"], care: ["การพยาบาล", "#7f5d99"], safety: ["ความปลอดภัย", "#e11d48"], system: ["การใช้ระบบ", "#7c3aed"], policy: ["นโยบาย", "#16a34a"] };
 const ARTICLES = [
   { id: 1, cat: "care", title: "แนวทางการประเมินความเจ็บปวดผู้ป่วย", excerpt: "การใช้ Pain Score 0–10 และการบันทึกผลให้ครบถ้วนทุกเวร", read: 5, views: 1240, likes: 86 },
   { id: 2, cat: "safety", title: "ขั้นตอนการระบุตัวผู้ป่วยก่อนให้ยา", excerpt: "ตรวจสอบอย่างน้อย 2 ตัวบ่งชี้: ชื่อ-นามสกุล และวันเดือนปีเกิด", read: 3, views: 2310, likes: 142 },
@@ -56,7 +56,7 @@ export default function Knowledge() {
   return (
     <main className={base.main}>
       <PageHead icon={BookOpen} title="คลังความรู้" desc="แนวปฏิบัติ คู่มือ และนโยบายสำหรับบุคลากร" />
-      <div className={u.card} style={{ background: "linear-gradient(120deg,#eff6ff,#fff 60%)", marginBottom: 22, padding: 32 }}>
+      <div className={u.card} style={{ background: "linear-gradient(120deg,#f5f1f8,#fff 60%)", marginBottom: 22, padding: 32 }}>
         <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: 14 }}>ค้นหาความรู้ที่คุณต้องการ</h2>
         <label className={u.search} style={{ width: "min(520px,100%)", height: 48 }}><Search size={18} /><input placeholder="เช่น การให้ยา, แผลกดทับ, นัดหมาย" value={q} onChange={e => setQ(e.target.value)} aria-label="ค้นหาบทความ" /></label>
       </div>

@@ -2,7 +2,7 @@
 .label{font-size:.875rem;font-weight:500}
 .label b{color:#e11d48}
 .control{display:flex;align-items:center;min-height:44px;border:1px solid #e4e4e7;border-radius:12px;background:#fff}
-.control:focus-within,.control[data-open]{outline:2px solid #1d4ed8;outline-offset:0;border-color:transparent}
+.control:focus-within,.control[data-open]{outline:2px solid #7f5d99;outline-offset:0;border-color:transparent}
 .control[data-invalid]{border-color:#e11d48;background:#fff8f8}
 .trigger{flex:1;display:flex;align-items:center;gap:10px;min-width:0;height:42px;padding:0 14px;border:0;background:none;font:inherit;color:#18181b;text-align:start;cursor:pointer;outline:0}
 .trigger svg{color:#71717a;flex:none}
@@ -26,22 +26,22 @@
 .grid{row-gap:2px}
 .day{position:relative;height:38px;border:0;background:none;font:inherit;font-size:.875rem;font-variant-numeric:tabular-nums;color:#18181b;cursor:pointer;border-radius:50%}
 .day:hover:not(:disabled){background:#f4f4f5}
-.day:focus-visible{outline:2px solid #1d4ed8;outline-offset:-2px}
+.day:focus-visible{outline:2px solid #7f5d99;outline-offset:-2px}
 .out{color:#c4c4cc}
-.today{font-weight:700;color:#1d4ed8}
+.today{font-weight:700;color:#7f5d99}
 .today::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
 .day:disabled{color:#d4d4d8;text-decoration:line-through;cursor:not-allowed}
-.mid{background:#eff6ff !important;border-radius:0;color:#1d4ed8}
-.sel{background:#18181b !important;color:#fff !important;font-weight:600}
+.mid{background:#f5f1f8 !important;border-radius:0;color:#7f5d99}
+.sel{background:#ff7f50 !important;color:#2a1306 !important;font-weight:600}
 .sel.today::after{background:#fff}
-.rs{border-radius:50% 0 0 50%;box-shadow:12px 0 0 #eff6ff}
-.re{border-radius:0 50% 50% 0;box-shadow:-12px 0 0 #eff6ff;background:#18181b !important;color:#fff !important}
+.rs{border-radius:50% 0 0 50%;box-shadow:12px 0 0 #f5f1f8}
+.re{border-radius:0 50% 50% 0;box-shadow:-12px 0 0 #f5f1f8;background:#ff7f50 !important;color:#2a1306 !important}
 .rs.re{border-radius:50%;box-shadow:none}
 .pickGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 0}
 .pickGrid button{height:44px;border:0;border-radius:12px;background:none;font:inherit;font-size:.9rem;cursor:pointer;color:#18181b}
 .pickGrid button:hover{background:#f4f4f5}
-.pickGrid button[aria-pressed="true"]{background:#18181b;color:#fff;font-weight:600}
+.pickGrid button[aria-pressed="true"]{background:#ff7f50;color:#2a1306;font-weight:600}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #f1f1f3;font-size:.8rem;color:#71717a}
-.foot button{padding:6px 12px;border:0;border-radius:99px;background:none;font:inherit;font-weight:600;font-size:.85rem;color:#1d4ed8;cursor:pointer}
-.foot button:hover{background:#eff6ff}
+.foot button{padding:6px 12px;border:0;border-radius:99px;background:none;font:inherit;font-weight:600;font-size:.85rem;color:#7f5d99;cursor:pointer}
+.foot button:hover{background:#f5f1f8}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}

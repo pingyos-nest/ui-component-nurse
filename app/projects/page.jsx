@@ -12,11 +12,11 @@ import PageHead from "../page-head";
 
 const COLS = [
   { id: "todo", label: "ต้องทำ", c: "#71717a" },
-  { id: "doing", label: "กำลังดำเนินการ", c: "#1d4ed8" },
+  { id: "doing", label: "กำลังดำเนินการ", c: "#7f5d99" },
   { id: "done", label: "เสร็จแล้ว", c: "#16a34a" },
 ];
 const PRIORITY = { high: ["สูง", "#e11d48"], mid: ["กลาง", "#f59e0b"], low: ["ต่ำ", "#16a34a"] };
-const TEAM = [["สม", "#dbeafe", "#1d4ed8"], ["วร", "#fce7f3", "#be185d"], ["ปร", "#dcfce7", "#15803d"], ["กม", "#ede9fe", "#6d28d9"]];
+const TEAM = [["สม", "#ebe3f2", "#7f5d99"], ["วร", "#fce7f3", "#be185d"], ["ปร", "#dcfce7", "#15803d"], ["กม", "#ede9fe", "#6d28d9"]];
 
 const INIT = [
   { id: 1, col: "todo", title: "ปรับปรุงแบบฟอร์มคัดกรองผู้ป่วย", tag: "เอกสาร", pr: "mid", due: "15 ธ.ค.", progress: 0, team: [0, 1], comments: 3 },

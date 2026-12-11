@@ -1,6 +1,6 @@
 .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100dvh;background:#fafafa;color:#18181b;font-family:"Inter","Sarabun",system-ui,sans-serif}
 
-.hero{display:flex;flex-direction:column;justify-content:space-between;gap:40px;margin:16px;padding:40px;border-radius:28px;color:#fff;background:radial-gradient(circle at 85% 15%,#3b82f6 0,transparent 45%),radial-gradient(circle at 10% 90%,#1e3a8a 0,transparent 50%),#18181b;overflow:hidden}
+.hero{display:flex;flex-direction:column;justify-content:space-between;gap:40px;margin:16px;padding:40px;border-radius:28px;color:#fff;background:radial-gradient(circle at 85% 15%,#8f6fab 0,transparent 45%),radial-gradient(circle at 10% 90%,#4a3560 0,transparent 50%),#18181b;overflow:hidden}
 .brand,.mobileBrand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.1rem}
 .brand span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#18181b}
 .hero h2{font-size:clamp(1.6rem,2.6vw,2.4rem);font-weight:600;line-height:1.35;margin-bottom:14px}
@@ -12,24 +12,24 @@
 .main{display:grid;place-items:center;padding:32px 16px}
 .card{display:grid;gap:18px;width:min(420px,100%)}
 .mobileBrand{display:none}
-.mobileBrand span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#18181b;color:#fff}
+.mobileBrand span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ff7f50;color:#2a1306}
 .card h1{font-size:1.75rem;font-weight:600;letter-spacing:-.01em}
 .sub{color:#71717a;margin-top:-10px !important}
 
 .field{display:grid;gap:8px;font-size:.875rem;font-weight:500}
 .field small{color:#be123c;font-size:.8rem}
 .row{display:flex;justify-content:space-between;align-items:center}
-.link{border:0;background:none;padding:0;font:inherit;font-weight:500;color:#1d4ed8;cursor:pointer}
+.link{border:0;background:none;padding:0;font:inherit;font-weight:500;color:#7f5d99;cursor:pointer}
 .link:hover{text-decoration:underline}
 .input{display:flex;align-items:center;gap:10px;height:50px;padding:0 6px 0 16px;border:1px solid #e4e4e7;border-radius:14px;background:#fff;color:#a1a1aa}
-.input:focus-within{outline:2px solid #1d4ed8;outline-offset:0;border-color:transparent;color:#1d4ed8}
+.input:focus-within{outline:2px solid #7f5d99;outline-offset:0;border-color:transparent;color:#7f5d99}
 .input[data-invalid="true"]{border-color:#e11d48;background:#fff8f8}
 .input input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-weight:400;color:#18181b}
 .input button{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:none;color:#71717a;cursor:pointer}
 .input button:hover{background:#f4f4f5}
 
-.submit{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border:0;border-radius:99px;background:#18181b;color:#fff;font:inherit;font-weight:600;cursor:pointer;margin-top:4px}
-.submit:hover:not(:disabled){background:#3f3f46}
+.submit{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border:0;border-radius:99px;background:#ff7f50;color:#2a1306;font:inherit;font-weight:600;cursor:pointer;margin-top:4px}
+.submit:hover:not(:disabled){background:#ff6a33}
 .submit:disabled{opacity:.7;cursor:wait}
 .spin{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}

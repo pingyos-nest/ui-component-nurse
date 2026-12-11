@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Bell, LogOut, ChevronDown, ChevronRight, Disc3, PanelLeft, Search, Zap } from "lucide-react";
 import { navLinks, navMain, navMore, navTop } from "./nav";
 import Tooltip, { TooltipCard } from "./components/Tooltip";
+import { LoadingScreen } from "./components/Progress";
 import s from "./dashboard.module.css";
 
 function NavGroup({ title, children, defaultOpen = true }) {
@@ -96,7 +97,7 @@ export default function Shell({ children }) {
   }
 
   if (isLogin) return children;
-  if (!user) return <div style={{ minHeight: "100dvh", display: "grid", placeItems: "center", color: "#71717a" }}>กำลังตรวจสอบสิทธิ์...</div>;
+  if (!user) return <LoadingScreen message="กำลังตรวจสอบสิทธิ์…" />;
   return (
     <div className={s.shell}>
       <Sidebar open={menu} onClose={() => setMenu(false)} path={path} />

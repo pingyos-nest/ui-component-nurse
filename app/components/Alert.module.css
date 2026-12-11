@@ -1,5 +1,5 @@
 /* tone palette */
-:is(.alert,.badge,.count)[data-tone="info"],:is(.alert,.badge,.count)[data-tone="blue"]{--c:#1d4ed8;--bg:#eff6ff;--bd:#bfdbfe;--ink:#1e3a8a}
+:is(.alert,.badge,.count)[data-tone="info"],:is(.alert,.badge,.count)[data-tone="blue"]{--c:#7f5d99;--bg:#f5f1f8;--bd:#d8cae4;--ink:#4a3560}
 :is(.alert,.badge,.count)[data-tone="success"],:is(.alert,.badge,.count)[data-tone="green"]{--c:#16a34a;--bg:#f0fdf4;--bd:#bbf7d0;--ink:#14532d}
 :is(.alert,.badge,.count)[data-tone="warning"],:is(.alert,.badge,.count)[data-tone="amber"]{--c:#d97706;--bg:#fffbeb;--bd:#fde68a;--ink:#78350f}
 :is(.alert,.badge,.count)[data-tone="error"],:is(.alert,.badge,.count)[data-tone="red"]{--c:#e11d48;--bg:#fff1f2;--bd:#fecdd3;--ink:#881337}

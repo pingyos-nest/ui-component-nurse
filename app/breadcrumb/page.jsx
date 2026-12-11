@@ -55,7 +55,7 @@ export default function BreadcrumbPage() {
 
         <Demo title="แบบกรอบ (contained)" desc="เหมาะกับวางบนพื้นหลังสีหรือรูปภาพ"
           code={`<Breadcrumb variant="contained" home items={…} />`}>
-          <div style={{ padding: 20, borderRadius: 16, background: "linear-gradient(120deg,#dbeafe,#ede9fe)" }}>
+          <div style={{ padding: 20, borderRadius: 16, background: "linear-gradient(120deg,#ebe3f2,#ede9fe)" }}>
             <Breadcrumb variant="contained" home items={patient} />
           </div>
         </Demo>

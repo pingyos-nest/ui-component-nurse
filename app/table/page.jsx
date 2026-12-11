@@ -11,7 +11,7 @@ import { useToast } from "../components/Toast";
 import Modal, { ModalButton, useConfirm } from "../components/Modal";
 import { formatThai } from "../components/DatePicker";
 
-const STATUS = { pending: ["รอตรวจสอบ", "#be123c", "red"], confirmed: ["ยืนยันแล้ว", "#1d4ed8", "blue"], complete: ["เสร็จสิ้น", "#15803d", "green"], cancel: ["ยกเลิก", "#71717a", "neutral"] };
+const STATUS = { pending: ["รอตรวจสอบ", "#be123c", "red"], confirmed: ["ยืนยันแล้ว", "#7f5d99", "blue"], complete: ["เสร็จสิ้น", "#15803d", "green"], cancel: ["ยกเลิก", "#71717a", "neutral"] };
 const DEPTS = ["อายุรกรรม", "ศัลยกรรม", "กุมารเวช", "สูติ-นรีเวช", "ทันตกรรม"];
 const FIRST = ["สมชาย", "วรรณา", "ประเสริฐ", "กมลชนก", "ธนพล", "นภัสสร", "อนุชา", "พิมพ์ชนก", "สุรชัย", "อรุณี", "วิชัย", "มาลี", "ชัยวัฒน์", "ศิริพร", "ปิยะ"];
 const LAST = ["ใจดี", "สุขใจ", "มั่นคง", "ทองดี", "ศรีสวัสดิ์", "แก้วใส", "พงษ์ไพร", "รุ่งเรือง", "บุญมา", "สายทอง"];

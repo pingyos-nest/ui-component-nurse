@@ -1,9 +1,10 @@
 "use client";
 
 import { useId } from "react";
+import { Disc3 } from "lucide-react";
 import s from "./Progress.module.css";
 
-const TONES = { blue: "#1d4ed8", green: "#16a34a", amber: "#d97706", red: "#e11d48", violet: "#7c3aed", neutral: "#18181b" };
+const TONES = { primary: "#ff7f50", secondary: "#7f5d99", blue: "#7f5d99", green: "#16a34a", amber: "#d97706", red: "#e11d48", violet: "#7c3aed", neutral: "#18181b" };
 const color = tone => TONES[tone] || tone || TONES.blue;
 const pct = (v, max) => Math.max(0, Math.min(100, (v / max) * 100));
 
@@ -107,7 +108,7 @@ export function SkeletonPreset({ type = "card", rows = 4, label = "กำลั�
         <div className={s.skRow}><Skeleton circle height={44} /><span className={s.skStack} style={{ flex: 1, gap: 8 }}><Skeleton width="50%" height={12} /><Skeleton width="35%" height={24} /></span></div>
       )}
       {type === "card" && (<>
-        <Skeleton height={140} radius={14} />
+        <SkeletonLogo height={140} />
         <Skeleton width="70%" height={18} />
         <SkeletonText lines={2} />
         <div className={s.skRow}><Skeleton circle height={28} /><Skeleton width={90} height={12} /><Skeleton width={70} height={28} radius={99} style={{ marginInlineStart: "auto" }} /></div>
@@ -123,5 +124,64 @@ export function SkeletonPreset({ type = "card", rows = 4, label = "กำลั�
       </>)}
       <span className={s.srOnly}>{label}</span>
     </div>
+  );
+}
+
+/* ---------------- Branded loaders ---------------- */
+
+/** Default brand mark — same as the sidebar logo. Pass your own via the `logo` prop (ReactNode or image URL). */
+function Mark({ logo, size }) {
+  if (typeof logo === "string") return <img src={logo} alt="" width={size} height={size} className={s.logoImg} />;
+  return logo ?? <span className={s.logoMark} style={{ width: size, height: size }}><Disc3 size={size * 0.5} /></span>;
+}
+
+/**
+ * Logo with a ring around it.
+ * <LogoLoader /> spins (unknown duration) · <LogoLoader value={60} /> shows real progress around the logo
+ * props: logo (ReactNode | image URL), size, tone, value, label, pulse
+ */
+export function LogoLoader({ logo, size = 72, tone = "primary", value, label, pulse = true }) {
+  const indeterminate = value == null;
+  const ring = size + 20;
+  return (
+    <div className={s.logoLoader} role="progressbar" aria-label={label || "กำลังโหลด"} aria-valuemin={0} aria-valuemax={100}
+      aria-valuenow={indeterminate ? undefined : Math.round(value)}>
+      <div className={s.logoStage} style={{ width: ring, height: ring }}>
+        <span className={s.ringLayer} aria-hidden="true"><ProgressRing value={value ?? 0} indeterminate={indeterminate} size={ring} thickness={4} tone={tone} showValue={false} /></span>
+        <span className={`${s.logoCenter} ${pulse ? s.pulseLogo : ""}`}><Mark logo={logo} size={size} /></span>
+      </div>
+      {(label || !indeterminate) && (
+        <div className={s.logoText}>
+          {label && <span>{label}</span>}
+          {!indeterminate && <b>{Math.round(value)}%</b>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Full-screen splash: logo + name + bar + message. Use while the app boots or checks the session.
+ * <LoadingScreen title="New Project" message="กำลังตรวจสอบสิทธิ์…" value? overlay? />
+ */
+export function LoadingScreen({ logo, title = "New Project", message = "กำลังโหลด…", value, overlay = false }) {
+  return (
+    <div className={`${s.screen} ${overlay ? s.overlay : ""}`} role="status" aria-live="polite" aria-busy="true">
+      <div className={s.screenInner}>
+        <span className={s.pulseLogo}><Mark logo={logo} size={64} /></span>
+        <strong className={s.screenTitle}>{title}</strong>
+        <ProgressBar size="sm" tone="primary" value={value ?? 0} indeterminate={value == null} style={{ width: 200 }} />
+        <span className={s.screenMsg}>{message}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Skeleton with a faint logo in the middle — for image/card placeholders. */
+export function SkeletonLogo({ height = 160, radius = 14, logo }) {
+  return (
+    <span className={s.skLogo} style={{ height, borderRadius: radius }} aria-hidden="true">
+      <span className={s.skLogoMark}><Mark logo={logo} size={Math.min(56, height * 0.35)} /></span>
+    </span>
   );
 }

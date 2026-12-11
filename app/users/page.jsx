@@ -12,7 +12,7 @@ import DataTable from "../components/DataTable";
 import { useToast } from "../components/Toast";
 import Modal, { ModalButton, useConfirm } from "../components/Modal";
 
-const ROLES = { admin: ["ผู้ดูแลระบบ", "#e11d48"], doctor: ["แพทย์", "#1d4ed8"], nurse: ["พยาบาล", "#16a34a"], staff: ["เจ้าหน้าที่", "#f59e0b"] };
+const ROLES = { admin: ["ผู้ดูแลระบบ", "#e11d48"], doctor: ["แพทย์", "#7f5d99"], nurse: ["พยาบาล", "#16a34a"], staff: ["เจ้าหน้าที่", "#f59e0b"] };
 const INIT = [
   { id: 1, name: "นพ.ประเสริฐ มั่นคง", email: "prasert@hospital.local", role: "doctor", dept: "ศัลยกรรม", active: true, last: "5 นาทีที่แล้ว" },
   { id: 2, name: "วรรณา สุขใจ", email: "wanna@hospital.local", role: "nurse", dept: "กุมารเวช", active: true, last: "1 ชั่วโมงที่แล้ว" },
@@ -21,7 +21,7 @@ const INIT = [
   { id: 5, name: "พญ.นภัสสร แก้วใส", email: "napat@hospital.local", role: "doctor", dept: "สูติ-นรีเวช", active: true, last: "เมื่อวาน" },
   { id: 6, name: "ธนพล ศรีสวัสดิ์", email: "thanapol@hospital.local", role: "staff", dept: "เวชระเบียน", active: true, last: "2 ชั่วโมงที่แล้ว" },
 ];
-const COLORS = [["#dbeafe", "#1d4ed8"], ["#dcfce7", "#15803d"], ["#fce7f3", "#be185d"], ["#ede9fe", "#6d28d9"], ["#fef3c7", "#b45309"]];
+const COLORS = [["#ebe3f2", "#7f5d99"], ["#dcfce7", "#15803d"], ["#fce7f3", "#be185d"], ["#ede9fe", "#6d28d9"], ["#fef3c7", "#b45309"]];
 
 export default function UsersPage() {
   const [users, setUsers] = useState(INIT);

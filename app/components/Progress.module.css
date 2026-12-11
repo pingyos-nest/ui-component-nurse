@@ -47,7 +47,28 @@
 .preset{display:grid;gap:14px}
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* branded loaders */
+.logoMark{display:grid;place-items:center;border-radius:50%;background:#ff7f50;color:#2a1306}
+.logoImg{display:block;object-fit:contain;border-radius:50%}
+.logoLoader{display:inline-grid;justify-items:center;gap:12px}
+.logoStage{position:relative;display:grid;place-items:center}
+.ringLayer{position:absolute;inset:0;display:grid}
+.logoCenter{position:relative;display:grid;place-items:center}
+.pulseLogo{display:inline-grid;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(.92);opacity:.85}}
+.logoText{display:grid;justify-items:center;gap:2px;font-size:.85rem;color:#71717a}
+.logoText b{color:#18181b;font-weight:600;font-variant-numeric:tabular-nums}
+.screen{display:grid;place-items:center;min-height:100dvh;background:#fff;color:#18181b;font-family:"Inter","Sarabun",system-ui,sans-serif}
+.overlay{position:fixed;inset:0;z-index:3000;min-height:0;background:#ffffffe6;backdrop-filter:blur(4px)}
+.screenInner{display:grid;justify-items:center;gap:14px;animation:fadeIn .4s ease-out}
+.screenTitle{font-size:1.15rem;font-weight:600}
+.screenMsg{font-size:.85rem;color:#71717a}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}}
+.skLogo{position:relative;display:grid;place-items:center;width:100%;overflow:hidden;background:linear-gradient(90deg,#f1f1f3 0%,#e7e7ea 40%,#f1f1f3 80%);background-size:300% 100%;animation:shimmer 1.4s ease-in-out infinite}
+.skLogoMark{opacity:.18;filter:grayscale(1)}
+
 @media(prefers-reduced-motion:reduce){
+  .pulseLogo,.skLogo,.screenInner{animation:none}
   .sk,.animated,.spinSvg,.spinner{animation-duration:3s}
   .indeterminate{animation-duration:2.6s}
   .fill,.ringValue{transition:none}

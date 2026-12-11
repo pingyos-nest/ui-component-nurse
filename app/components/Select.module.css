@@ -3,7 +3,7 @@
 .label b{color:#e11d48}
 .control{position:relative;display:flex;align-items:center;min-height:44px;border:1px solid #e4e4e7;border-radius:12px;background:#fff;transition:border-color .15s}
 .control:hover:not([data-disabled]){border-color:#d4d4d8}
-.control:focus-within,.control[data-open]{outline:2px solid #1d4ed8;outline-offset:0;border-color:transparent}
+.control:focus-within,.control[data-open]{outline:2px solid #7f5d99;outline-offset:0;border-color:transparent}
 .control[data-invalid]{border-color:#e11d48;background:#fff8f8}
 .control[data-disabled]{background:#f4f4f5;opacity:.7}
 .sm{min-height:38px;border-radius:99px}
@@ -21,7 +21,7 @@
 .chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px 0 10px;border-radius:99px;background:#f4f4f5;font-size:.8rem;font-weight:500}
 .chip span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;cursor:pointer;color:#71717a}
 .chip span:hover{background:#e4e4e7;color:#18181b}
-.more{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:99px;background:#18181b;color:#fff;font-size:.75rem;font-weight:600}
+.more{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:99px;background:#ff7f50;color:#2a1306;font-size:.75rem;font-weight:600}
 .error{color:#be123c;font-size:.8rem;font-weight:500}
 .hint{color:#71717a;font-size:.8rem}
 
@@ -39,14 +39,14 @@
 .text{flex:1;min-width:0;display:grid}
 .text small{font-size:.775rem;font-weight:400;color:#71717a}
 .icon{display:grid;place-items:center;color:#52525b;flex:none}
-.tick{color:#1d4ed8;flex:none}
+.tick{color:#7f5d99;flex:none}
 .box{display:grid;place-items:center;width:18px;height:18px;border:1.5px solid #d4d4d8;border-radius:5px;color:#fff;flex:none}
-.box[data-on]{background:#18181b;border-color:#18181b}
+.box[data-on]{background:#ff7f50;border-color:#ff7f50}
 .empty{padding:18px 10px;text-align:center;color:#71717a;font-size:.875rem}
 .foot{display:flex;align-items:center;gap:6px;margin-top:6px;padding:8px 6px 2px;border-top:1px solid #f1f1f3;font-size:.8rem;color:#71717a}
 .foot span{margin-inline-end:auto}
-.foot button{height:28px;padding:0 10px;border:0;border-radius:99px;background:none;font:inherit;font-weight:600;color:#1d4ed8;cursor:pointer}
-.foot button:hover{background:#eff6ff}
+.foot button{height:28px;padding:0 10px;border:0;border-radius:99px;background:none;font:inherit;font-weight:600;color:#7f5d99;cursor:pointer}
+.foot button:hover{background:#f5f1f8}
 
 .menuAnchor{display:inline-flex;position:relative}
 .menu{padding:6px}

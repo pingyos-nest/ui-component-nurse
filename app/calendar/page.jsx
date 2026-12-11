@@ -11,8 +11,8 @@ import Modal, { ModalButton, useConfirm } from "../components/Modal";
 const MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
 const DAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
 const TYPES = {
-  appointment: { label: "นัดหมาย", color: "#1d4ed8" },
-  meeting: { label: "ประชุม", color: "#7c3aed" },
+  appointment: { label: "นัดหมาย", color: "#7f5d99" },
+  meeting: { label: "ประชุม", color: "#0d9488" },
   shift: { label: "เวร", color: "#16a34a" },
   urgent: { label: "ด่วน", color: "#e11d48" },
 };

@@ -39,7 +39,7 @@ function LineChart() {
         role="img" aria-label="กราฟจำนวนคำขอรายเดือน เทียบช่วงปัจจุบันกับช่วงก่อนหน้า">
         <defs>
           <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#1d4ed8" stopOpacity=".14" /><stop offset="1" stopColor="#1d4ed8" stopOpacity="0" />
+            <stop offset="0" stopColor="#7f5d99" stopOpacity=".14" /><stop offset="1" stopColor="#7f5d99" stopOpacity="0" />
           </linearGradient>
         </defs>
         {ticks.map(t => (
@@ -66,11 +66,11 @@ function LineChart() {
       {hover !== null && (
         <div className={s.tooltip} style={{ left: `${(x(hover) / W) * 100}%`, top: `${(y(current[hover]) / H) * 100}%` }}>
           <strong>จำนวนคำขอ</strong>
-          <p><i style={{ background: "#1d4ed8" }} />ช่วงปัจจุบัน<b>{(current[hover] * 1000).toLocaleString()}</b></p>
-          <p><i style={{ background: "#60a5fa" }} />ช่วงก่อนหน้า<b>{(previous[hover] * 1000).toLocaleString()}</b></p>
+          <p><i style={{ background: "#7f5d99" }} />ช่วงปัจจุบัน<b>{(current[hover] * 1000).toLocaleString()}</b></p>
+          <p><i style={{ background: "#a98cc0" }} />ช่วงก่อนหน้า<b>{(previous[hover] * 1000).toLocaleString()}</b></p>
         </div>
       )}
-      <div className={s.legend}><span><i style={{ background: "#1d4ed8" }} />รายเดือน</span><span><i style={{ background: "#60a5fa" }} />ค่าเฉลี่ยเดือน</span></div>
+      <div className={s.legend}><span><i style={{ background: "#7f5d99" }} />รายเดือน</span><span><i style={{ background: "#a98cc0" }} />ค่าเฉลี่ยเดือน</span></div>
     </div>
   );
 }

@@ -4,7 +4,7 @@ export const previous = [26, 28, 30, 31, 29, 33, 29, 31, 27, 26, 20, 23, 26, 26,
 
 export const kpis = [
   { label: "ผู้ใช้บริการ", dot: "#e11d48", value: "2,056", change: "4.2%", up: true, last: "เทียบ 1,943 เดือนก่อน" },
-  { label: "คำขอทั้งหมด", dot: "#1d4ed8", value: "3,254", change: "1.05%", up: true, last: "เทียบ 3,220 เดือนก่อน" },
+  { label: "คำขอทั้งหมด", dot: "#7f5d99", value: "3,254", change: "1.05%", up: true, last: "เทียบ 3,220 เดือนก่อน" },
   { label: "นัดหมายสำเร็จ", dot: "#7c3aed", value: "2,145", change: "0.8%", up: false, last: "เทียบ 2,162 เดือนก่อน" },
 ];
 

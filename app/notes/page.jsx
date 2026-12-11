@@ -8,11 +8,11 @@ import PageHead from "../page-head";
 
 const KEY = "dashboard-notes";
 const SEED = [
-  { id: 1, title: "สรุปประชุมทีม 9 ธ.ค.", body: "- เริ่มใช้แบบฟอร์มคัดกรองใหม่สัปดาห์หน้า\n- ตรวจสอบสต็อกยาฉุกเฉินทุกวันศุกร์\n- อบรม CPR วันที่ 18", pinned: true, color: "#1d4ed8", updated: "9 ธ.ค. 2569" },
+  { id: 1, title: "สรุปประชุมทีม 9 ธ.ค.", body: "- เริ่มใช้แบบฟอร์มคัดกรองใหม่สัปดาห์หน้า\n- ตรวจสอบสต็อกยาฉุกเฉินทุกวันศุกร์\n- อบรม CPR วันที่ 18", pinned: true, color: "#7f5d99", updated: "9 ธ.ค. 2569" },
   { id: 2, title: "รายการที่ต้องสั่งซื้อ", body: "ถุงมือไซส์ M 10 กล่อง\nหน้ากาก N95 5 กล่อง\nแอลกอฮอล์เจล 20 ขวด", pinned: false, color: "#16a34a", updated: "8 ธ.ค. 2569" },
   { id: 3, title: "ไอเดียปรับปรุงห้องรอตรวจ", body: "เพิ่มจอแสดงคิว, มุมเด็ก, ป้ายบอกทางภาษาอังกฤษ", pinned: false, color: "#f59e0b", updated: "5 ธ.ค. 2569" },
 ];
-const COLORS = ["#1d4ed8", "#16a34a", "#f59e0b", "#e11d48", "#7c3aed"];
+const COLORS = ["#7f5d99", "#16a34a", "#f59e0b", "#e11d48", "#7c3aed"];
 const today = () => { const d = new Date(); return `${d.getDate()} ${["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][d.getMonth()]} ${d.getFullYear() + 543}`; };
 
 export default function Notes() {

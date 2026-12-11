@@ -27,7 +27,7 @@ export default function Support() {
   function submit(e) {
     e.preventDefault();
     const f = new FormData(e.target), id = `T-0${193 + tickets.length - 2}`;
-    setTickets(t => [[id, f.get("subject"), "รอรับเรื่อง", "#1d4ed8"], ...t]);
+    setTickets(t => [[id, f.get("subject"), "รอรับเรื่อง", "#7f5d99"], ...t]);
     setSent(id); e.target.reset(); toast.success(`ส่งเรื่อง ${id} แล้ว`, { description: "ทีมงานจะติดต่อกลับโดยเร็ว" });
   }
 
@@ -37,7 +37,7 @@ export default function Support() {
       <div className={u.grid3} style={{ marginBottom: 22 }}>
         {CONTACTS.map(([I, l, v, d]) => (
           <div key={l} className={u.card} style={{ display: "flex", gap: 14, alignItems: "center", padding: 20 }}>
-            <span className={u.avatar} style={{ width: 44, height: 44, "--bg": "#eff6ff", "--fg": "#1d4ed8" }}><I size={18} /></span>
+            <span className={u.avatar} style={{ width: 44, height: 44, "--bg": "#f5f1f8", "--fg": "#7f5d99" }}><I size={18} /></span>
             <span><p className={`${u.small} ${u.muted}`}>{l}</p><strong style={{ fontWeight: 600 }}>{v}</strong><p className={`${u.small} ${u.muted}`}>{d}</p></span>
           </div>
         ))}

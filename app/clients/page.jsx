@@ -8,7 +8,7 @@ import { Badge, toneOf } from "../components/Alert";
 import Tooltip from "../components/Tooltip";
 import PageHead, { initials } from "../page-head";
 
-const STATUS = { admit: ["นอนโรงพยาบาล", "#e11d48"], opd: ["ผู้ป่วยนอก", "#1d4ed8"], follow: ["นัดติดตาม", "#16a34a"] };
+const STATUS = { admit: ["นอนโรงพยาบาล", "#e11d48"], opd: ["ผู้ป่วยนอก", "#7f5d99"], follow: ["นัดติดตาม", "#16a34a"] };
 const PATIENTS = [
   { id: "HN-10231", name: "สมชาย ใจดี", age: 54, sex: "ชาย", blood: "O+", phone: "081-234-5678", status: "admit", dept: "อายุรกรรม", allergy: "Penicillin", vitals: { bp: "138/86", hr: 82, temp: 37.2, wt: 72 }, visits: [["9 ธ.ค. 2569", "รับไว้รักษา – ความดันสูง"], ["2 พ.ย. 2569", "ตรวจติดตาม"]] },
   { id: "HN-10232", name: "วรรณา สุขใจ", age: 8, sex: "หญิง", blood: "A+", phone: "089-111-2233", status: "opd", dept: "กุมารเวช", allergy: "-", vitals: { bp: "100/65", hr: 96, temp: 38.1, wt: 25 }, visits: [["9 ธ.ค. 2569", "ไข้ ไอ"]] },
@@ -43,7 +43,7 @@ export default function Clients() {
 
         <div style={{ display: "grid", gap: 18 }}>
           <section className={u.card} style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center" }}>
-            <span className={u.avatar} style={{ width: 64, height: 64, fontSize: "1.1rem", "--bg": "#dbeafe", "--fg": "#1d4ed8" }}>{initials(p.name)}</span>
+            <span className={u.avatar} style={{ width: 64, height: 64, fontSize: "1.1rem", "--bg": "#ebe3f2", "--fg": "#7f5d99" }}>{initials(p.name)}</span>
             <div style={{ flex: 1, minWidth: 200 }}>
               <h2 style={{ fontSize: "1.25rem", fontWeight: 600 }}>{p.name}</h2>
               <p className={u.muted} style={{ fontSize: ".875rem" }}>{p.id} · {p.sex} · {p.age} ปี · {p.dept}</p>
@@ -71,7 +71,7 @@ export default function Clients() {
             <ol style={{ listStyle: "none", margin: 0, padding: 0, borderInlineStart: "2px solid #e4e4e7", paddingInlineStart: 18, display: "grid", gap: 16 }}>
               {p.visits.map(([d, t]) => (
                 <li key={d} style={{ position: "relative" }}>
-                  <i style={{ position: "absolute", left: -25, top: 6, width: 12, height: 12, borderRadius: "50%", background: "#1d4ed8", border: "3px solid #fff" }} />
+                  <i style={{ position: "absolute", left: -25, top: 6, width: 12, height: 12, borderRadius: "50%", background: "#7f5d99", border: "3px solid #fff" }} />
                   <strong style={{ fontWeight: 600 }}>{t}</strong><p className={`${u.small} ${u.muted}`}>{d}</p>
                 </li>
               ))}

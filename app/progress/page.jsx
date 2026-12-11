@@ -5,7 +5,7 @@ import { Loader } from "lucide-react";
 import base from "../dashboard.module.css";
 import u from "../ui.module.css";
 import PageHead from "../page-head";
-import { ProgressBar, ProgressRing, SkeletonPreset, Skeleton, SkeletonText, Spinner, Steps } from "../components/Progress";
+import { LoadingScreen, LogoLoader, ProgressBar, ProgressRing, SkeletonLogo, SkeletonPreset, Skeleton, SkeletonText, Spinner, Steps } from "../components/Progress";
 import { Badge } from "../components/Alert";
 
 function Demo({ title, desc, code, children, wide }) {
@@ -25,6 +25,8 @@ export default function ProgressPage() {
   const [running, setRunning] = useState(false);
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [splash, setSplash] = useState(false);
+  useEffect(() => { if (!splash) return; const t = setTimeout(() => setSplash(false), 2500); return () => clearTimeout(t); }, [splash]);
 
   useEffect(() => {
     if (!running) return;
@@ -79,6 +81,18 @@ export default function ProgressPage() {
           </div>
         </Demo>
 
+        <Demo wide title="โลโก้ขณะโหลด" desc="LogoLoader: วงแหวนรอบโลโก้ (หมุน หรือแสดง % จริง) • LoadingScreen: หน้าจอเต็มตอนเปิดระบบ • SkeletonLogo: พื้นที่รูปภาพที่มีโลโก้จาง ๆ"
+          code={`<LogoLoader label="กำลังเตรียมข้อมูล" />\n<LogoLoader value={progress} />\n<LogoLoader logo="/logo.png" />   // ใช้รูปโลโก้ของคุณ\n<LoadingScreen overlay message="กำลังบันทึก…" />\n<SkeletonLogo height={160} />`}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 32, alignItems: "center" }}>
+            <LogoLoader label="กำลังเตรียมข้อมูล" />
+            <LogoLoader value={up} label="อัปโหลดเอกสาร" tone={up === 100 ? "green" : "primary"} />
+            <LogoLoader size={48} tone="secondary" pulse={false} />
+            <div style={{ flex: "1 1 220px", minWidth: 200 }}><SkeletonLogo height={150} /></div>
+          </div>
+          <button className={u.btnDark} style={{ justifySelf: "start" }} onClick={() => setSplash(true)}>แสดงหน้าจอโหลดเต็มจอ (2.5 วินาที)</button>
+          {splash && <LoadingScreen overlay message="กำลังซิงก์ข้อมูลกับระบบ HIS…" />}
+        </Demo>
+
         <Demo wide title="Skeleton" desc="แสดงโครงร่างระหว่างโหลด แล้วแทนที่ด้วยข้อมูลจริง (จำลองโหลด 1.8 วินาที)"
           code={`{loading ? <SkeletonPreset type="list" rows={4} /> : <List … />}\n<Skeleton circle height={40} /> · <SkeletonText lines={3} />`}>
           <button className={u.btn} style={{ justifySelf: "start" }} onClick={() => setLoading(true)} disabled={loading}>{loading ? "กำลังโหลด…" : "โหลดใหม่"}</button>
@@ -86,7 +100,7 @@ export default function ProgressPage() {
             <div className={u.card} style={{ padding: 18 }}>
               {loading ? <SkeletonPreset type="card" /> : (
                 <div style={{ display: "grid", gap: 12 }}>
-                  <div style={{ height: 140, borderRadius: 14, background: "linear-gradient(135deg,#1d4ed8,#60a5fa)" }} />
+                  <div style={{ height: 140, borderRadius: 14, background: "linear-gradient(135deg,#7f5d99,#a98cc0)" }} />
                   <strong style={{ fontWeight: 600 }}>โรงพยาบาลได้รับการรับรอง HA</strong>
                   <p className={`${u.small} ${u.muted}`}>ต่อเนื่องเป็นปีที่ 5 ขอบคุณบุคลากรทุกท่าน</p>
                   <Badge tone="amber">รางวัล</Badge>

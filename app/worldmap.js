@@ -23,7 +23,7 @@ function inside([x, y], poly) {
 }
 
 export const countries = [
-  { name: "ไทย", lon: 101, lat: 15, r: 7, value: 86, color: "#1d4ed8" },
+  { name: "ไทย", lon: 101, lat: 15, r: 7, value: 86, color: "#7f5d99" },
   { name: "เมียนมา", lon: 96, lat: 22, r: 5, value: 48, color: "#e11d48" },
   { name: "จีน", lon: 108, lat: 34, r: 11, value: 35, color: "#16a34a" },
   { name: "ญี่ปุ่น", lon: 138, lat: 37, r: 6, value: 22, color: "#7c3aed" },

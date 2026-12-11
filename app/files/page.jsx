@@ -11,10 +11,10 @@ const TYPES = {
   pdf: { icon: FileText, c: "#e11d48", label: "PDF" },
   img: { icon: FileImage, c: "#7c3aed", label: "รูปภาพ" },
   xls: { icon: FileSpreadsheet, c: "#16a34a", label: "Spreadsheet" },
-  doc: { icon: FileText, c: "#1d4ed8", label: "เอกสาร" },
+  doc: { icon: FileText, c: "#7f5d99", label: "เอกสาร" },
 };
 const FOLDERS = [
-  { name: "เอกสารผู้ป่วย", count: 128, size: "2.4 GB", c: "#1d4ed8" },
+  { name: "เอกสารผู้ป่วย", count: 128, size: "2.4 GB", c: "#7f5d99" },
   { name: "รายงานประจำเดือน", count: 36, size: "540 MB", c: "#16a34a" },
   { name: "แบบฟอร์ม", count: 24, size: "88 MB", c: "#f59e0b" },
   { name: "รูปภาพกิจกรรม", count: 312, size: "4.1 GB", c: "#7c3aed" },

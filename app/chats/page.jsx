@@ -7,7 +7,7 @@ import u from "../ui.module.css";
 import PageHead from "../page-head";
 
 const INIT = [
-  { id: 1, name: "ทีมพยาบาลวอร์ด 5", group: true, bg: "#dbeafe", fg: "#1d4ed8", online: true, msgs: [
+  { id: 1, name: "ทีมพยาบาลวอร์ด 5", group: true, bg: "#ebe3f2", fg: "#7f5d99", online: true, msgs: [
     { me: false, who: "วรรณา", text: "เวรดึกคืนนี้มีใครสลับได้บ้างคะ", time: "08:12" },
     { me: true, text: "ผมสลับให้ได้ครับ", time: "08:15" },
     { me: false, who: "กมลชนก", text: "ขอบคุณมากค่ะ 🙏", time: "08:16" },
