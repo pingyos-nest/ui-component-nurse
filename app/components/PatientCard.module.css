@@ -1,0 +1,59 @@
+/* tone palette (token based → dark-mode aware) */
+:is(.risk,.tag)[data-tone="success"]{--c:var(--success);--bg:var(--success-soft);--ink:var(--success-ink)}
+:is(.risk,.tag)[data-tone="warning"]{--c:var(--warning);--bg:var(--warning-soft);--ink:var(--warning-ink)}
+:is(.risk,.tag)[data-tone="danger"]{--c:var(--danger);--bg:var(--danger-soft);--ink:var(--danger-ink)}
+:is(.risk,.tag)[data-tone="critical"]{--c:var(--danger);--bg:var(--danger);--ink:#fff}
+:is(.risk,.tag)[data-tone="info"]{--c:var(--info);--bg:var(--info-soft);--ink:var(--info-ink)}
+:is(.risk,.tag)[data-tone="neutral"]{--c:var(--muted);--bg:var(--surface-muted);--ink:var(--text-2)}
+:is(.risk,.tag)[data-tone="neutral-strong"]{--c:var(--text);--bg:var(--text);--ink:var(--surface)}
+
+.card{--accent:var(--success);position:relative;display:grid;gap:12px;padding:18px 18px 18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);color:var(--text);min-width:0;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--accent)}
+.card[data-risk="medium"]{--accent:var(--warning)}
+.card[data-risk="high"]{--accent:var(--danger)}
+.card[data-risk="critical"]{--accent:var(--danger);border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+.card[data-risk="critical"]::before{width:7px}
+
+.interactive{cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.interactive:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.interactive:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.interactive[aria-pressed="true"]{border-color:var(--secondary);box-shadow:0 0 0 2px var(--secondary-line)}
+
+.head{display:flex;align-items:flex-start;gap:12px}
+.avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--secondary-soft);color:var(--secondary);font-weight:700;font-size:.85rem;flex:none}
+.who{flex:1;min-width:0}
+.name{margin:0;font-size:1rem;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--muted)}
+.hn{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text-3)}
+.risk{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:var(--radius-full);background:var(--bg);color:var(--ink);font-size:.72rem;font-weight:700;white-space:nowrap;flex:none}
+
+.bed{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.85rem;color:var(--text-2)}
+.bed svg{color:var(--muted)}
+.bed strong{font-weight:600;color:var(--text)}
+.dx{display:grid;gap:2px;font-size:.88rem;line-height:1.5;color:var(--text)}
+.label{font-size:.72rem;font-weight:600;color:var(--muted)}
+
+.allergy{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-radius:var(--radius-md);font-size:.84rem;line-height:1.5}
+.allergy svg{flex:none;margin-top:2px}
+.allergyOn{background:var(--danger-soft);color:var(--danger-ink);border:1px solid var(--danger)}
+.allergyOn svg{color:var(--danger)}
+.allergyOn strong{font-weight:700}
+.allergyNone{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line-strong)}
+.allergyCompact{padding:5px 10px;font-size:.78rem}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:var(--radius-full);background:var(--bg);color:var(--ink);font-size:.72rem;font-weight:600;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding-top:10px;border-top:1px solid var(--line-soft);font-size:.8rem;color:var(--muted)}
+.foot div{display:flex;align-items:center;gap:6px}
+.foot dt{display:flex}
+.foot dd{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.compact{gap:8px;padding:12px 14px 12px 18px}
+.compact .avatar{width:34px;height:34px;font-size:.75rem}
+.compact .name{font-size:.92rem}
+.compact .bed{font-size:.8rem}
+
+@media(prefers-reduced-motion:reduce){.interactive{transition:none}}
